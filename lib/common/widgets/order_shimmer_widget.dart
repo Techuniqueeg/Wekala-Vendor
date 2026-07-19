@@ -1,5 +1,5 @@
-import 'package:sixam_mart_store/common/widgets/custom_shimmer_widget.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
+import 'package:wekala_vendor/common/widgets/custom_shimmer_widget.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
 import 'package:flutter/material.dart';
 
 class OrderShimmerWidget extends StatelessWidget {

@@ -3,16 +3,21 @@ import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
 import 'package:video_player/video_player.dart';
 
 class NetworkVideoPreviewWidget extends StatefulWidget {
   final String videoFile;
   final double? height;
-  const NetworkVideoPreviewWidget({super.key, required this.videoFile, this.height});
+  const NetworkVideoPreviewWidget({
+    super.key,
+    required this.videoFile,
+    this.height,
+  });
 
   @override
-  State<NetworkVideoPreviewWidget> createState() => _NetworkVideoPreviewWidgetState();
+  State<NetworkVideoPreviewWidget> createState() =>
+      _NetworkVideoPreviewWidgetState();
 }
 
 class _NetworkVideoPreviewWidgetState extends State<NetworkVideoPreviewWidget> {
@@ -73,14 +78,24 @@ class _NetworkVideoPreviewWidgetState extends State<NetworkVideoPreviewWidget> {
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           ),
           child: Center(
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.error_outline, size: 36, color: Theme.of(context).disabledColor),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              Text(
-                'video_load_failed'.tr,
-                style: TextStyle(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-              ),
-            ]),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  size: 36,
+                  color: Theme.of(context).disabledColor,
+                ),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+                Text(
+                  'video_load_failed'.tr,
+                  style: TextStyle(
+                    color: Theme.of(context).disabledColor,
+                    fontSize: Dimensions.fontSizeSmall,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -94,7 +109,9 @@ class _NetworkVideoPreviewWidgetState extends State<NetworkVideoPreviewWidget> {
           child: Container(
             width: Get.width,
             decoration: BoxDecoration(
-              color: Get.isDarkMode ? Colors.grey.shade700 : Colors.grey.shade100,
+              color: Get.isDarkMode
+                  ? Colors.grey.shade700
+                  : Colors.grey.shade100,
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             ),
           ),
@@ -104,29 +121,30 @@ class _NetworkVideoPreviewWidgetState extends State<NetworkVideoPreviewWidget> {
 
     return SizedBox(
       height: videoHeight,
-      child: Stack(alignment: Alignment.center, children: [
-        AspectRatio(
-          aspectRatio: 16 / 9,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            child: VideoPlayer(_controller!),
-          ),
-        ),
-
-        ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
-            child: Container(
-              color: Colors.black.withValues(alpha: 0.85),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              child: VideoPlayer(_controller!),
             ),
           ),
-        ),
 
-        ClipRRect(
-          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          child: Chewie(controller: _chewieController!),
-        ),
-      ]),
+          ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
+              child: Container(color: Colors.black.withValues(alpha: 0.85)),
+            ),
+          ),
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            child: Chewie(controller: _chewieController!),
+          ),
+        ],
+      ),
     );
   }
 }

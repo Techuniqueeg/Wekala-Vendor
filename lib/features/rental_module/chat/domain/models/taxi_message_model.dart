@@ -1,4 +1,4 @@
-import 'package:sixam_mart_store/features/chat/domain/models/conversation_model.dart';
+import 'package:wekala_vendor/features/chat/domain/models/conversation_model.dart';
 
 class TaxiMessageModel {
   Conversation? conversation;
@@ -6,7 +6,9 @@ class TaxiMessageModel {
   TaxiMessageModel({this.conversation});
 
   TaxiMessageModel.fromJson(Map<String, dynamic> json) {
-    conversation = json['conversation'] != null ? Conversation.fromJson(json['conversation']) : null;
+    conversation = json['conversation'] != null
+        ? Conversation.fromJson(json['conversation'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {

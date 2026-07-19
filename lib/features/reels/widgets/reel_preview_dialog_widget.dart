@@ -4,11 +4,11 @@ import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_store/common/widgets/custom_image_widget.dart';
-import 'package:sixam_mart_store/features/auth/controllers/auth_controller.dart';
-import 'package:sixam_mart_store/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/custom_image_widget.dart';
+import 'package:wekala_vendor/features/auth/controllers/auth_controller.dart';
+import 'package:wekala_vendor/features/profile/controllers/profile_controller.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 import 'package:video_player/video_player.dart';
 
 class ReelPreviewDialogWidget extends StatefulWidget {
@@ -32,7 +32,8 @@ class ReelPreviewDialogWidget extends StatefulWidget {
   });
 
   @override
-  State<ReelPreviewDialogWidget> createState() => _ReelPreviewDialogWidgetState();
+  State<ReelPreviewDialogWidget> createState() =>
+      _ReelPreviewDialogWidgetState();
 }
 
 class _ReelPreviewDialogWidgetState extends State<ReelPreviewDialogWidget> {
@@ -41,10 +42,15 @@ class _ReelPreviewDialogWidgetState extends State<ReelPreviewDialogWidget> {
   bool _isVideoInitialized = false;
   bool _hasStartedPlayback = false;
 
-  bool get _hasNetworkVideo => widget.networkVideoUrl != null && widget.networkVideoUrl!.isNotEmpty;
-  bool get _hasNetworkThumbnail => widget.networkThumbnailUrl != null && widget.networkThumbnailUrl!.isNotEmpty;
-  bool get _hasVideoSource => (widget.isVideoFile && widget.mediaFile != null) || _hasNetworkVideo;
-  bool get _hasThumbnailSource => widget.thumbnailImage != null || _hasNetworkThumbnail;
+  bool get _hasNetworkVideo =>
+      widget.networkVideoUrl != null && widget.networkVideoUrl!.isNotEmpty;
+  bool get _hasNetworkThumbnail =>
+      widget.networkThumbnailUrl != null &&
+      widget.networkThumbnailUrl!.isNotEmpty;
+  bool get _hasVideoSource =>
+      (widget.isVideoFile && widget.mediaFile != null) || _hasNetworkVideo;
+  bool get _hasThumbnailSource =>
+      widget.thumbnailImage != null || _hasNetworkThumbnail;
 
   @override
   void initState() {
@@ -57,7 +63,9 @@ class _ReelPreviewDialogWidgetState extends State<ReelPreviewDialogWidget> {
   }
 
   Future<void> _initializeNetworkVideo() async {
-    _videoController = VideoPlayerController.networkUrl(Uri.parse(widget.networkVideoUrl!));
+    _videoController = VideoPlayerController.networkUrl(
+      Uri.parse(widget.networkVideoUrl!),
+    );
     try {
       await _videoController!.initialize();
       if (mounted) {
@@ -114,7 +122,9 @@ class _ReelPreviewDialogWidgetState extends State<ReelPreviewDialogWidget> {
       insetPadding: const EdgeInsets.symmetric(horizontal: 30, vertical: 40),
       clipBehavior: Clip.antiAlias,
       backgroundColor: Colors.black,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+      ),
       child: SizedBox(
         width: double.infinity,
         height: Get.size.height * 0.75,
@@ -129,7 +139,9 @@ class _ReelPreviewDialogWidgetState extends State<ReelPreviewDialogWidget> {
 
             // Gradient overlay at bottom
             Positioned(
-              bottom: 0, left: 0, right: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
               child: Container(
                 height: 250,
                 decoration: BoxDecoration(
@@ -154,64 +166,110 @@ class _ReelPreviewDialogWidgetState extends State<ReelPreviewDialogWidget> {
             Positioned(
               right: Dimensions.paddingSizeSmall,
               bottom: 100,
-              child: Column(children: [
-                _buildActionIcon(Icons.thumb_up_alt_outlined, context),
-                const SizedBox(height: Dimensions.paddingSizeDefault),
-                _buildActionIcon(Icons.remove_red_eye_outlined, context),
-                const SizedBox(height: Dimensions.paddingSizeDefault)
-              ]),
+              child: Column(
+                children: [
+                  _buildActionIcon(Icons.thumb_up_alt_outlined, context),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
+                  _buildActionIcon(Icons.remove_red_eye_outlined, context),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
+                ],
+              ),
             ),
 
             // Bottom store info + description
             Positioned(
-              bottom: 20, left: Dimensions.paddingSizeDefault, right: 20,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Row(children: [
-                    Expanded(
-                      child: Row(children: [
-                      Container(
-                        width: 32, height: 32,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white, width: 1.5),
+              bottom: 20,
+              left: Dimensions.paddingSizeDefault,
+              right: 20,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: ClipOval(
+                                child: storeLogo != null && storeLogo.isNotEmpty
+                                    ? CustomImageWidget(
+                                        image: storeLogo,
+                                        width: 32,
+                                        height: 32,
+                                        fit: BoxFit.cover,
+                                      )
+                                    : Container(
+                                        color: Colors.grey.shade700,
+                                        child: const Icon(
+                                          Icons.store,
+                                          color: Colors.white,
+                                          size: 18,
+                                        ),
+                                      ),
+                              ),
+                            ),
+                            const SizedBox(width: Dimensions.paddingSizeSmall),
+                            Flexible(
+                              child: Text(
+                                storeName,
+                                style: robotoBold.copyWith(
+                                  color: Colors.white,
+                                  fontSize: Dimensions.fontSizeDefault,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
-                        child: ClipOval(
-                          child: storeLogo != null && storeLogo.isNotEmpty
-                              ? CustomImageWidget(image: storeLogo, width: 32, height: 32, fit: BoxFit.cover,)
-                              : Container(color: Colors.grey.shade700, child: const Icon(Icons.store, color: Colors.white, size: 18,),
+                      ),
+
+                      if (widget.orderNowButton) ...[
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Dimensions.paddingSizeDefault,
+                            vertical: Dimensions.paddingSizeSmall,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColor,
+                            borderRadius: BorderRadius.circular(
+                              Dimensions.radiusDefault,
+                            ),
+                          ),
+                          child: Text(
+                            isRental ? 'book_now'.tr : 'order_now'.tr,
+                            style: robotoBold.copyWith(
+                              color: Colors.white,
+                              fontSize: Dimensions.fontSizeSmall,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-                      Flexible(
-                        child: Text(
-                          storeName,
-                          style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      ]),
-                    ),
-                    
-                    if (widget.orderNowButton) ...[
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-                        decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
-                        child: Text( isRental ? 'book_now'.tr : 'order_now'.tr, style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
-                      ),
+                      ],
                     ],
-                  ]),
+                  ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
                   Text(
                     widget.description ?? '',
-                    style: robotoRegular.copyWith(color: Colors.white.withValues(alpha: 0.85), fontSize: Dimensions.fontSizeSmall, height: 1.4,),
+                    style: robotoRegular.copyWith(
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontSize: Dimensions.fontSizeSmall,
+                      height: 1.4,
+                    ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                ]),
+                ],
+              ),
             ),
 
             // Keep the thumbnail visible until the first play action.
@@ -285,23 +343,34 @@ class _ReelPreviewDialogWidgetState extends State<ReelPreviewDialogWidget> {
     final bool isPlaying = _videoController?.value.isPlaying ?? false;
     if (isPlaying) return const SizedBox();
 
-
     return Center(
       child: Container(
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.4), shape: BoxShape.circle),
-        child: _isVideoInitialized ? const Icon(Icons.play_arrow, color: Colors.white, size: 40)
-            : const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 2.5, valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-          ),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.4),
+          shape: BoxShape.circle,
         ),
+        child: _isVideoInitialized
+            ? const Icon(Icons.play_arrow, color: Colors.white, size: 40)
+            : const SizedBox(
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                ),
+              ),
       ),
     );
   }
 
   Widget _buildFullScreenMedia(BuildContext context) {
-    final bool shouldShowThumbnailFirst = !_hasStartedPlayback && _hasThumbnailSource;
+    final bool shouldShowThumbnailFirst =
+        !_hasStartedPlayback && _hasThumbnailSource;
     // Video from local file or network
-    if (_isVideoInitialized && _videoController != null && !shouldShowThumbnailFirst) {
+    if (_isVideoInitialized &&
+        _videoController != null &&
+        !shouldShowThumbnailFirst) {
       return SizedBox.expand(
         child: FittedBox(
           fit: BoxFit.cover,

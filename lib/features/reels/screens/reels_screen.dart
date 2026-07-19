@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/common/widgets/custom_app_bar_widget.dart';
-import 'package:sixam_mart_store/features/reels/controllers/reels_controller.dart';
-import 'package:sixam_mart_store/features/reels/domain/models/reel_model.dart';
-import 'package:sixam_mart_store/features/reels/widgets/reel_card_widget.dart';
-import 'package:sixam_mart_store/helper/route_helper.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/custom_app_bar_widget.dart';
+import 'package:wekala_vendor/features/reels/controllers/reels_controller.dart';
+import 'package:wekala_vendor/features/reels/domain/models/reel_model.dart';
+import 'package:wekala_vendor/features/reels/widgets/reel_card_widget.dart';
+import 'package:wekala_vendor/helper/route_helper.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class ReelsScreen extends StatefulWidget {
   const ReelsScreen({super.key});
@@ -26,12 +26,16 @@ class _ReelsScreenState extends State<ReelsScreen> {
     Get.find<ReelsController>().getReelsList('1', 'all');
 
     _scrollController.addListener(() {
-      if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent
-          && Get.find<ReelsController>().reelsList != null
-          && !Get.find<ReelsController>().isLoading) {
-        final int pageSize = (Get.find<ReelsController>().pageSize! / 10).ceil();
+      if (_scrollController.position.pixels ==
+              _scrollController.position.maxScrollExtent &&
+          Get.find<ReelsController>().reelsList != null &&
+          !Get.find<ReelsController>().isLoading) {
+        final int pageSize = (Get.find<ReelsController>().pageSize! / 10)
+            .ceil();
         if (Get.find<ReelsController>().offset < pageSize) {
-          Get.find<ReelsController>().setOffset(Get.find<ReelsController>().offset + 1);
+          Get.find<ReelsController>().setOffset(
+            Get.find<ReelsController>().offset + 1,
+          );
           Get.find<ReelsController>().showBottomLoader();
           Get.find<ReelsController>().getReelsList(
             Get.find<ReelsController>().offset.toString(),
@@ -53,16 +57,18 @@ class _ReelsScreenState extends State<ReelsScreen> {
   Widget build(BuildContext context) {
     return GetBuilder<ReelsController>(
       builder: (reelsController) {
-
         return Scaffold(
           appBar: CustomAppBarWidget(title: 'reels'.tr),
           body: Column(
             children: [
-              if (reelsController.isSearchActive) _buildSearchField(reelsController),
+              if (reelsController.isSearchActive)
+                _buildSearchField(reelsController),
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    borderRadius: BorderRadius.circular(
+                      Dimensions.radiusDefault,
+                    ),
                     color: Theme.of(context).cardColor,
                   ),
                   // margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -74,9 +80,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
                       const SizedBox(height: Dimensions.paddingSizeSmall),
                       _buildListHeader(context, reelsController),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
-                      Expanded(
-                        child: _buildBody(reelsController),
-                      ),
+                      Expanded(child: _buildBody(reelsController)),
                     ],
                   ),
                 ),
@@ -112,7 +116,10 @@ class _ReelsScreenState extends State<ReelsScreen> {
             fontSize: Dimensions.fontSizeDefault,
             color: Theme.of(context).disabledColor,
           ),
-          prefixIcon: Icon(Icons.search, color: Theme.of(context).disabledColor),
+          prefixIcon: Icon(
+            Icons.search,
+            color: Theme.of(context).disabledColor,
+          ),
           suffixIcon: IconButton(
             icon: Icon(Icons.close, color: Theme.of(context).disabledColor),
             onPressed: () {
@@ -122,11 +129,15 @@ class _ReelsScreenState extends State<ReelsScreen> {
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            borderSide: BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.3)),
+            borderSide: BorderSide(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+            ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            borderSide: BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.3)),
+            borderSide: BorderSide(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -178,7 +189,9 @@ class _ReelsScreenState extends State<ReelsScreen> {
         }
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Dimensions.paddingSizeDefault,
+        ),
         margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
@@ -202,12 +215,20 @@ class _ReelsScreenState extends State<ReelsScreen> {
     );
   }
 
-  Widget _buildListHeader(BuildContext context, ReelsController reelsController,) {
-    final int totalCount = reelsController.isSearchActive && reelsController.searchedReelsList != null
-        ? reelsController.searchedReelsList!.length : (reelsController.reelsModel?.totalSize ?? 0);
+  Widget _buildListHeader(
+    BuildContext context,
+    ReelsController reelsController,
+  ) {
+    final int totalCount =
+        reelsController.isSearchActive &&
+            reelsController.searchedReelsList != null
+        ? reelsController.searchedReelsList!.length
+        : (reelsController.reelsModel?.totalSize ?? 0);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimensions.paddingSizeDefault,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -221,13 +242,20 @@ class _ReelsScreenState extends State<ReelsScreen> {
                 onTap: () => reelsController.toggleSearch(),
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 child: Container(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                  padding: const EdgeInsets.all(
+                    Dimensions.paddingSizeExtraSmall,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     color: reelsController.isSearchActive
                         ? Theme.of(context).cardColor
-                        : Theme.of(context).disabledColor.withValues(alpha: 0.2),
-                    border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                        : Theme.of(
+                            context,
+                          ).disabledColor.withValues(alpha: 0.2),
+                    border: Border.all(
+                      color: Theme.of(context).disabledColor,
+                      width: 0.2,
+                    ),
                   ),
                   child: Icon(
                     Icons.search,
@@ -240,33 +268,48 @@ class _ReelsScreenState extends State<ReelsScreen> {
               ),
               const SizedBox(width: Dimensions.paddingSizeSmall),
               PopupMenuButton<int>(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                ),
                 offset: const Offset(0, 35),
                 padding: EdgeInsets.zero,
                 onSelected: (int index) {
                   reelsController.setFilterIndex(index);
                 },
                 itemBuilder: (context) {
-                  return List.generate(reelsController.filterList.length, (index) {
-                    final bool isSelected = reelsController.filterIndex == index;
+                  return List.generate(reelsController.filterList.length, (
+                    index,
+                  ) {
+                    final bool isSelected =
+                        reelsController.filterIndex == index;
                     return PopupMenuItem<int>(
                       value: index,
                       child: Text(
                         reelsController.filterList[index].tr,
-                        style: (isSelected ? robotoBold : robotoRegular).copyWith(
-                          fontSize: Dimensions.fontSizeDefault,
-                          color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color,
-                        ),
+                        style: (isSelected ? robotoBold : robotoRegular)
+                            .copyWith(
+                              fontSize: Dimensions.fontSizeDefault,
+                              color: isSelected
+                                  ? Theme.of(context).primaryColor
+                                  : Theme.of(
+                                      context,
+                                    ).textTheme.bodyLarge!.color,
+                            ),
                       ),
                     );
                   });
                 },
                 child: Container(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                  padding: const EdgeInsets.all(
+                    Dimensions.paddingSizeExtraSmall,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     color: Theme.of(context).cardColor,
-                    border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                    border: Border.all(
+                      color: Theme.of(context).disabledColor,
+                      width: 0.2,
+                    ),
                   ),
                   child: Icon(
                     Icons.filter_list_rounded,
@@ -287,7 +330,8 @@ class _ReelsScreenState extends State<ReelsScreen> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    final List<Reel> displayList = reelsController.isSearchActive &&
+    final List<Reel> displayList =
+        reelsController.isSearchActive &&
             reelsController.searchedReelsList != null
         ? reelsController.searchedReelsList!
         : reelsController.reelsList!;
@@ -302,14 +346,21 @@ class _ReelsScreenState extends State<ReelsScreen> {
           child: ListView.builder(
             controller: _scrollController,
             itemCount: displayList.length + 1,
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeExtraSmall),
+            padding: const EdgeInsets.symmetric(
+              horizontal: Dimensions.paddingSizeDefault,
+              vertical: Dimensions.paddingSizeExtraSmall,
+            ),
             itemBuilder: (context, index) {
               if (index == displayList.length) {
-                return const SizedBox(height: Dimensions.paddingSizeExtraLarge * 2);
+                return const SizedBox(
+                  height: Dimensions.paddingSizeExtraLarge * 2,
+                );
               }
               return ReelCardWidget(
                 reel: displayList[index],
-                onTap: () => Get.toNamed(RouteHelper.getReelDetailsRoute(displayList[index])),
+                onTap: () => Get.toNamed(
+                  RouteHelper.getReelDetailsRoute(displayList[index]),
+                ),
               );
             },
           ),
@@ -319,7 +370,9 @@ class _ReelsScreenState extends State<ReelsScreen> {
             child: Padding(
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  Theme.of(context).primaryColor,
+                ),
               ),
             ),
           ),

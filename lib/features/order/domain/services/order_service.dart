@@ -1,13 +1,13 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_store/api/api_client.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_cancellation_body_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/edit_history_log_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_details_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/update_status_body_model.dart';
-import 'package:sixam_mart_store/features/order/domain/repositories/order_repository_interface.dart';
-import 'package:sixam_mart_store/features/order/domain/services/order_service_interface.dart';
+import 'package:wekala_vendor/api/api_client.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_cancellation_body_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/edit_history_log_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_details_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/update_status_body_model.dart';
+import 'package:wekala_vendor/features/order/domain/repositories/order_repository_interface.dart';
+import 'package:wekala_vendor/features/order/domain/services/order_service_interface.dart';
 
 class OrderService implements OrderServiceInterface {
   final OrderRepositoryInterface orderRepositoryInterface;
@@ -19,13 +19,22 @@ class OrderService implements OrderServiceInterface {
   }
 
   @override
-  Future<PaginatedOrderModel?> getPaginatedOrderList(int offset, String status) async {
+  Future<PaginatedOrderModel?> getPaginatedOrderList(
+    int offset,
+    String status,
+  ) async {
     return await orderRepositoryInterface.getPaginatedOrderList(offset, status);
   }
 
   @override
-  Future<ResponseModel> updateOrderStatus(UpdateStatusBodyModel updateStatusBody, List<MultipartBody> proofAttachment) async {
-    return await orderRepositoryInterface.updateOrderStatus(updateStatusBody, proofAttachment);
+  Future<ResponseModel> updateOrderStatus(
+    UpdateStatusBodyModel updateStatusBody,
+    List<MultipartBody> proofAttachment,
+  ) async {
+    return await orderRepositoryInterface.updateOrderStatus(
+      updateStatusBody,
+      proofAttachment,
+    );
   }
 
   @override
@@ -34,7 +43,10 @@ class OrderService implements OrderServiceInterface {
   }
 
   @override
-  Future<EditHistoryLogModel?> getEditHistoryLog(int orderId, int offset) async {
+  Future<EditHistoryLogModel?> getEditHistoryLog(
+    int orderId,
+    int offset,
+  ) async {
     return await orderRepositoryInterface.getEditHistoryLog(orderId, offset);
   }
 
@@ -61,7 +73,7 @@ class OrderService implements OrderServiceInterface {
   @override
   List<MultipartBody> processMultipartData(List<XFile> pickedPrescriptions) {
     List<MultipartBody> multiParts = [];
-    for(XFile file in pickedPrescriptions) {
+    for (XFile file in pickedPrescriptions) {
       multiParts.add(MultipartBody('order_proof[]', file));
     }
     return multiParts;
@@ -73,5 +85,6 @@ class OrderService implements OrderServiceInterface {
   }
 
   @override
-  String? getBluetoothAddress() => orderRepositoryInterface.getBluetoothAddress();
+  String? getBluetoothAddress() =>
+      orderRepositoryInterface.getBluetoothAddress();
 }

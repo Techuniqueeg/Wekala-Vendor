@@ -1,5 +1,5 @@
-import 'package:sixam_mart_store/api/api_client.dart';
-import 'package:sixam_mart_store/features/rental_module/coupon/domain/repositories/taxi_coupon_repository_interface.dart';
+import 'package:wekala_vendor/api/api_client.dart';
+import 'package:wekala_vendor/features/rental_module/coupon/domain/repositories/taxi_coupon_repository_interface.dart';
 
 class TaxiCouponRepository implements TaxiCouponRepositoryInterface {
   final ApiClient apiClient;
@@ -29,5 +29,4 @@ class TaxiCouponRepository implements TaxiCouponRepositoryInterface {
   Future update(Map<String, dynamic> body) {
     throw UnimplementedError();
   }
-
 }

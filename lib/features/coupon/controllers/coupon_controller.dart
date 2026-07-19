@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/coupon/domain/models/coupon_body_model.dart';
-import 'package:sixam_mart_store/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_store/features/coupon/domain/services/coupon_service_interface.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/coupon/domain/models/coupon_body_model.dart';
+import 'package:wekala_vendor/common/widgets/custom_snackbar_widget.dart';
+import 'package:wekala_vendor/features/coupon/domain/services/coupon_service_interface.dart';
 
 class CouponController extends GetxController implements GetxService {
   final CouponServiceInterface couponServiceInterface;
@@ -25,21 +25,23 @@ class CouponController extends GetxController implements GetxService {
 
   void setCouponTypeIndex(int index, bool notify) {
     _couponTypeIndex = index;
-    if(notify) {
+    if (notify) {
       update();
     }
   }
 
   void setDiscountTypeIndex(int index, bool notify) {
     _discountTypeIndex = index;
-    if(notify) {
+    if (notify) {
       update();
     }
   }
 
   Future<void> getCouponList() async {
-    List<CouponBodyModel>? coupons = await couponServiceInterface.getCouponList(1);
-    if(coupons != null) {
+    List<CouponBodyModel>? coupons = await couponServiceInterface.getCouponList(
+      1,
+    );
+    if (coupons != null) {
       _coupons = [];
       _coupons!.addAll(coupons);
     }
@@ -48,8 +50,9 @@ class CouponController extends GetxController implements GetxService {
 
   Future<CouponBodyModel?> getCouponDetails(int id) async {
     _couponDetails = null;
-    CouponBodyModel? couponDetails = await couponServiceInterface.getCouponDetails(id);
-    if(couponDetails != null) {
+    CouponBodyModel? couponDetails = await couponServiceInterface
+        .getCouponDetails(id);
+    if (couponDetails != null) {
       _couponDetails = couponDetails;
     }
     update();
@@ -57,7 +60,10 @@ class CouponController extends GetxController implements GetxService {
   }
 
   Future<bool> changeStatus(int? couponId, bool status) async {
-    bool success = await couponServiceInterface.changeStatus(couponId, status ? 1 : 0);
+    bool success = await couponServiceInterface.changeStatus(
+      couponId,
+      status ? 1 : 0,
+    );
     return success;
   }
 
@@ -65,13 +71,15 @@ class CouponController extends GetxController implements GetxService {
     _isLoading = true;
     update();
     bool success = false;
-    ResponseModel responseModel = await couponServiceInterface.deleteCoupon(couponId);
-    if(responseModel.isSuccess) {
+    ResponseModel responseModel = await couponServiceInterface.deleteCoupon(
+      couponId,
+    );
+    if (responseModel.isSuccess) {
       success = true;
       getCouponList();
       Get.back();
       showCustomSnackBar(responseModel.message, isError: false);
-    }else {
+    } else {
       showCustomSnackBar(responseModel.message, isError: true);
     }
     _isLoading = false;
@@ -79,8 +87,18 @@ class CouponController extends GetxController implements GetxService {
     return success;
   }
 
-  Future<void> addCoupon({String? code, String? title, String? startDate, String? expireDate, String? discount, String? couponType, String? discountType,
-    String? limit, String? maxDiscount, String? minPurches,}) async {
+  Future<void> addCoupon({
+    String? code,
+    String? title,
+    String? startDate,
+    String? expireDate,
+    String? discount,
+    String? couponType,
+    String? discountType,
+    String? limit,
+    String? maxDiscount,
+    String? minPurches,
+  }) async {
     _isLoading = true;
     update();
     Map<String, String?> data = {
@@ -97,19 +115,30 @@ class CouponController extends GetxController implements GetxService {
     };
 
     ResponseModel responseModel = await couponServiceInterface.addCoupon(data);
-    if(responseModel.isSuccess) {
+    if (responseModel.isSuccess) {
       getCouponList();
       Get.back();
       showCustomSnackBar(responseModel.message, isError: false);
-    }else {
+    } else {
       showCustomSnackBar(responseModel.message, isError: true);
     }
     _isLoading = false;
     update();
   }
 
-  Future<void> updateCoupon({String? couponId, String? code, String? title, String? startDate, String? expireDate, String? discount, String? couponType,
-    String? discountType, String? limit, String? maxDiscount, String? minPurches}) async {
+  Future<void> updateCoupon({
+    String? couponId,
+    String? code,
+    String? title,
+    String? startDate,
+    String? expireDate,
+    String? discount,
+    String? couponType,
+    String? discountType,
+    String? limit,
+    String? maxDiscount,
+    String? minPurches,
+  }) async {
     _isLoading = true;
     update();
     Map<String, String?> data = {
@@ -126,16 +155,17 @@ class CouponController extends GetxController implements GetxService {
       "min_purchase": minPurches,
     };
 
-    ResponseModel responseModel = await couponServiceInterface.updateCoupon(data);
-    if(responseModel.isSuccess) {
+    ResponseModel responseModel = await couponServiceInterface.updateCoupon(
+      data,
+    );
+    if (responseModel.isSuccess) {
       Get.back();
       showCustomSnackBar(responseModel.message, isError: false);
       getCouponList();
-    }else {
+    } else {
       showCustomSnackBar(responseModel.message, isError: true);
     }
     _isLoading = false;
     update();
   }
-
 }

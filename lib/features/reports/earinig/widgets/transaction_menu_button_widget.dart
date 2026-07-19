@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
 
 class TransactionsMenuButton extends StatelessWidget {
   final String label;
@@ -17,9 +17,15 @@ class TransactionsMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = isSelected ? Theme.of(context).primaryColor : Theme.of(context).hintColor.withAlpha(50);
-    final labelColor = isSelected ? Theme.of(context).scaffoldBackgroundColor : Theme.of(context).hintColor;
-    final badgeBg = isSelected ? Theme.of(context).scaffoldBackgroundColor.withAlpha(50) : Colors.white;
+    final bgColor = isSelected
+        ? Theme.of(context).primaryColor
+        : Theme.of(context).hintColor.withAlpha(50);
+    final labelColor = isSelected
+        ? Theme.of(context).scaffoldBackgroundColor
+        : Theme.of(context).hintColor;
+    final badgeBg = isSelected
+        ? Theme.of(context).scaffoldBackgroundColor.withAlpha(50)
+        : Colors.white;
     final badgeText = isSelected ? Colors.white : Theme.of(context).hintColor;
 
     return GestureDetector(

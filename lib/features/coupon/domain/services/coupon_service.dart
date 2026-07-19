@@ -1,7 +1,7 @@
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/coupon/domain/models/coupon_body_model.dart';
-import 'package:sixam_mart_store/features/coupon/domain/repositories/coupon_repository_interface.dart';
-import 'package:sixam_mart_store/features/coupon/domain/services/coupon_service_interface.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/coupon/domain/models/coupon_body_model.dart';
+import 'package:wekala_vendor/features/coupon/domain/repositories/coupon_repository_interface.dart';
+import 'package:wekala_vendor/features/coupon/domain/services/coupon_service_interface.dart';
 
 class CouponService implements CouponServiceInterface {
   final CouponRepositoryInterface couponRepositoryInterface;
@@ -36,5 +36,4 @@ class CouponService implements CouponServiceInterface {
   Future<ResponseModel> deleteCoupon(int? couponId) async {
     return await couponRepositoryInterface.delete(couponId);
   }
-
 }

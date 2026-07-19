@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/common/widgets/custom_image_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_ink_well_widget.dart';
-import 'package:sixam_mart_store/features/reels/controllers/reels_controller.dart';
-import 'package:sixam_mart_store/features/reels/domain/models/reel_model.dart';
-import 'package:sixam_mart_store/helper/route_helper.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/images.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/custom_image_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_ink_well_widget.dart';
+import 'package:wekala_vendor/features/reels/controllers/reels_controller.dart';
+import 'package:wekala_vendor/features/reels/domain/models/reel_model.dart';
+import 'package:wekala_vendor/helper/route_helper.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/images.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class ReelCardWidget extends StatelessWidget {
   final Reel reel;
@@ -48,7 +48,9 @@ class ReelCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         color: Theme.of(context).cardColor,
-        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.2)),
+        border: Border.all(
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+        ),
         boxShadow: [
           BoxShadow(
             color: Theme.of(context).shadowColor.withValues(alpha: 0.05),
@@ -89,7 +91,10 @@ class ReelCardWidget extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    Divider(thickness: 1, color: Theme.of(context).disabledColor.withAlpha(100),),
+                    Divider(
+                      thickness: 1,
+                      color: Theme.of(context).disabledColor.withAlpha(100),
+                    ),
 
                     _buildStatsRow(context),
                   ],
@@ -104,9 +109,16 @@ class ReelCardWidget extends StatelessWidget {
 
   Widget _buildThumbnail(BuildContext context) {
     return ClipRRect(
-      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
+      borderRadius: const BorderRadius.all(
+        Radius.circular(Dimensions.radiusSmall),
+      ),
       child: reel.thumbnailFullUrl != null && reel.thumbnailFullUrl!.isNotEmpty
-          ? CustomImageWidget(image: reel.thumbnailFullUrl!, width: 100, height: 120, fit: BoxFit.cover)
+          ? CustomImageWidget(
+              image: reel.thumbnailFullUrl!,
+              width: 100,
+              height: 120,
+              fit: BoxFit.cover,
+            )
           : _buildPlaceholder(context),
     );
   }
@@ -132,7 +144,9 @@ class ReelCardWidget extends StatelessWidget {
             children: [
               Text(
                 'reel_id'.tr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                style: robotoMedium.copyWith(
+                  fontSize: Dimensions.fontSizeSmall,
+                ),
               ),
               Text(
                 ' #${reel.id ?? ''}',
@@ -162,8 +176,12 @@ class ReelCardWidget extends StatelessWidget {
         ),
         PopupMenuButton<String>(
           shape: RoundedRectangleBorder(
-            borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
-            side: BorderSide(color: Theme.of(context).hintColor.withValues(alpha: 0.1)),
+            borderRadius: const BorderRadius.all(
+              Radius.circular(Dimensions.radiusDefault),
+            ),
+            side: BorderSide(
+              color: Theme.of(context).hintColor.withValues(alpha: 0.1),
+            ),
           ),
           onSelected: (value) => _handleMenuAction(context, value),
           itemBuilder: (BuildContext context) {
@@ -171,16 +189,20 @@ class ReelCardWidget extends StatelessWidget {
               return PopupMenuItem<String>(
                 value: item['value'],
                 height: 40,
-                child: Row(children: [
-                  Text(
-                    (item['label'] as String).tr,
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                  ),
+                child: Row(
+                  children: [
+                    Text(
+                      (item['label'] as String).tr,
+                      style: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeSmall,
+                      ),
+                    ),
 
-                  Spacer(),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
-                  item['icon']
-                ]),
+                    Spacer(),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                    item['icon'],
+                  ],
+                ),
               );
             }).toList();
           },
@@ -201,7 +223,9 @@ class ReelCardWidget extends StatelessWidget {
           value: _formatCount(reel.totalViews ?? 0),
         ),
         Container(
-          height: 30, width: 2, color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+          height: 30,
+          width: 2,
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
         ),
 
         _statItem(
@@ -211,7 +235,9 @@ class ReelCardWidget extends StatelessWidget {
           value: _formatCount(reel.totalLikes ?? 0),
         ),
         Container(
-          height: 30, width: 2, color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+          height: 30,
+          width: 2,
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
         ),
 
         _statItem(
@@ -259,70 +285,186 @@ class ReelCardWidget extends StatelessWidget {
     switch (reel.reelStatusLabel) {
       case 'live':
         return [
-          {'value': 'view', 'label': 'view_reel', 'icon': Image.asset(Images.view, color: Color(0xFF107980), height: 18, width: 18,)},
-          {'value': 'deactivate', 'label': 'deactivate_reel', 'icon': SizedBox(
-            width: 24,
-            height: 18,
-            child: Transform.scale(
-              scale: 0.6,
-              child: IgnorePointer(
-                child: Switch(
-                  value: true,
-                  onChanged: (bool value) {},
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  thumbColor: WidgetStateProperty.all(Colors.white),
-                  trackColor: WidgetStateProperty.resolveWith<Color>((states) {
-                    return Color(0xFF107980);
-                  }),
+          {
+            'value': 'view',
+            'label': 'view_reel',
+            'icon': Image.asset(
+              Images.view,
+              color: Color(0xFF107980),
+              height: 18,
+              width: 18,
+            ),
+          },
+          {
+            'value': 'deactivate',
+            'label': 'deactivate_reel',
+            'icon': SizedBox(
+              width: 24,
+              height: 18,
+              child: Transform.scale(
+                scale: 0.6,
+                child: IgnorePointer(
+                  child: Switch(
+                    value: true,
+                    onChanged: (bool value) {},
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    thumbColor: WidgetStateProperty.all(Colors.white),
+                    trackColor: WidgetStateProperty.resolveWith<Color>((
+                      states,
+                    ) {
+                      return Color(0xFF107980);
+                    }),
+                  ),
                 ),
               ),
             ),
-          )},
-          {'value': 'edit', 'label': 'edit_reel', 'icon': Icon(Icons.edit, color: Colors.blue, size: 20,)},
-          {'value': 'delete', 'label': 'delete_reel', 'icon': Image.asset(Images.delete, color: Colors.red, height: 18, width: 18,)},
+          },
+          {
+            'value': 'edit',
+            'label': 'edit_reel',
+            'icon': Icon(Icons.edit, color: Colors.blue, size: 20),
+          },
+          {
+            'value': 'delete',
+            'label': 'delete_reel',
+            'icon': Image.asset(
+              Images.delete,
+              color: Colors.red,
+              height: 18,
+              width: 18,
+            ),
+          },
         ];
       case 'upcoming':
         return [
-          {'value': 'view', 'label': 'view_reel', 'icon': Image.asset(Images.view, color: Color(0xFF107980), height: 18, width: 18,)},
-          {'value': 'edit', 'label': 'edit_reel', 'icon': Icon(Icons.edit, color: Colors.blue, size: 18,)},
-          {'value': 'delete', 'label': 'delete_reel', 'icon': Image.asset(Images.delete, color: Colors.red, height: 18, width: 18,)},
+          {
+            'value': 'view',
+            'label': 'view_reel',
+            'icon': Image.asset(
+              Images.view,
+              color: Color(0xFF107980),
+              height: 18,
+              width: 18,
+            ),
+          },
+          {
+            'value': 'edit',
+            'label': 'edit_reel',
+            'icon': Icon(Icons.edit, color: Colors.blue, size: 18),
+          },
+          {
+            'value': 'delete',
+            'label': 'delete_reel',
+            'icon': Image.asset(
+              Images.delete,
+              color: Colors.red,
+              height: 18,
+              width: 18,
+            ),
+          },
         ];
       case 'expired':
         return [
-          {'value': 'view', 'label': 'view_reel', 'icon': Image.asset(Images.view, color: Color(0xFF107980), height: 18, width: 18,)},
-          {'value': 'delete', 'label': 'delete_reel', 'icon': Image.asset(Images.delete, color: Colors.red, height: 18, width: 18,)},
+          {
+            'value': 'view',
+            'label': 'view_reel',
+            'icon': Image.asset(
+              Images.view,
+              color: Color(0xFF107980),
+              height: 18,
+              width: 18,
+            ),
+          },
+          {
+            'value': 'delete',
+            'label': 'delete_reel',
+            'icon': Image.asset(
+              Images.delete,
+              color: Colors.red,
+              height: 18,
+              width: 18,
+            ),
+          },
         ];
       case 'deactivated':
         return [
-          {'value': 'view', 'label': 'view_reel', 'icon': Image.asset(Images.view, color: Color(0xFF107980), height: 18, width: 18,)},
-          {'value': 'edit', 'label': 'edit_reel', 'icon': Icon(Icons.edit, color: Colors.blue, size: 18,)},
-          {'value': 'activate', 'label': 'activate_reel', 'icon': SizedBox(
-            width: 24,
-            height: 18,
-            child: Transform.scale(
-              scale: 0.6,
-              child: IgnorePointer(
-                child: Switch(
-                  value: false,
-                  onChanged: (bool value) {},
-                  trackOutlineColor:  WidgetStateProperty.resolveWith<Color>((states) {
-                    return Color(0xFF107980);
-                  }),
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  thumbColor: WidgetStateProperty.all(Color(0xFF107980)),
-                  trackColor: WidgetStateProperty.resolveWith<Color>((states) {
-                    return Color(0xFF107980).withAlpha(25);
-                  }),
+          {
+            'value': 'view',
+            'label': 'view_reel',
+            'icon': Image.asset(
+              Images.view,
+              color: Color(0xFF107980),
+              height: 18,
+              width: 18,
+            ),
+          },
+          {
+            'value': 'edit',
+            'label': 'edit_reel',
+            'icon': Icon(Icons.edit, color: Colors.blue, size: 18),
+          },
+          {
+            'value': 'activate',
+            'label': 'activate_reel',
+            'icon': SizedBox(
+              width: 24,
+              height: 18,
+              child: Transform.scale(
+                scale: 0.6,
+                child: IgnorePointer(
+                  child: Switch(
+                    value: false,
+                    onChanged: (bool value) {},
+                    trackOutlineColor: WidgetStateProperty.resolveWith<Color>((
+                      states,
+                    ) {
+                      return Color(0xFF107980);
+                    }),
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    thumbColor: WidgetStateProperty.all(Color(0xFF107980)),
+                    trackColor: WidgetStateProperty.resolveWith<Color>((
+                      states,
+                    ) {
+                      return Color(0xFF107980).withAlpha(25);
+                    }),
+                  ),
                 ),
               ),
             ),
-          )},
-          {'value': 'delete', 'label': 'delete_reel', 'icon': Image.asset(Images.delete, color: Colors.red, height: 18, width: 18,)},
+          },
+          {
+            'value': 'delete',
+            'label': 'delete_reel',
+            'icon': Image.asset(
+              Images.delete,
+              color: Colors.red,
+              height: 18,
+              width: 18,
+            ),
+          },
         ];
       default:
         return [
-          {'value': 'view', 'label': 'view_reel', 'icon': Image.asset(Images.view, color: Color(0xFF107980), height: 18, width: 18,)},
-          {'value': 'delete', 'label': 'delete_reel', 'icon': Image.asset(Images.delete, color: Colors.red, height: 18, width: 18,)},
+          {
+            'value': 'view',
+            'label': 'view_reel',
+            'icon': Image.asset(
+              Images.view,
+              color: Color(0xFF107980),
+              height: 18,
+              width: 18,
+            ),
+          },
+          {
+            'value': 'delete',
+            'label': 'delete_reel',
+            'icon': Image.asset(
+              Images.delete,
+              color: Colors.red,
+              height: 18,
+              width: 18,
+            ),
+          },
         ];
     }
   }
@@ -342,20 +484,28 @@ class ReelCardWidget extends StatelessWidget {
         Get.find<ReelsController>().changeReelStatus(reel.id!, 1);
         break;
       case 'delete':
-        Get.dialog(AlertDialog(
-          title: Text('delete_reel'.tr, style: robotoBold),
-          content: Text('are_you_sure_you_want_to_delete_this_reel'.tr, style: robotoRegular),
-          actions: [
-            TextButton(onPressed: () => Get.back(), child: Text('cancel'.tr)),
-            TextButton(
-              onPressed: () {
-                Get.back();
-                Get.find<ReelsController>().deleteReel(reel.id!);
-              },
-              child: Text('delete'.tr, style: robotoMedium.copyWith(color: Colors.red)),
+        Get.dialog(
+          AlertDialog(
+            title: Text('delete_reel'.tr, style: robotoBold),
+            content: Text(
+              'are_you_sure_you_want_to_delete_this_reel'.tr,
+              style: robotoRegular,
             ),
-          ],
-        ));
+            actions: [
+              TextButton(onPressed: () => Get.back(), child: Text('cancel'.tr)),
+              TextButton(
+                onPressed: () {
+                  Get.back();
+                  Get.find<ReelsController>().deleteReel(reel.id!);
+                },
+                child: Text(
+                  'delete'.tr,
+                  style: robotoMedium.copyWith(color: Colors.red),
+                ),
+              ),
+            ],
+          ),
+        );
         break;
     }
   }

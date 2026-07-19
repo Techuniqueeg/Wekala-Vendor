@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixam_mart_store/api/api_client.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/profile/domain/models/profile_model.dart';
-import 'package:sixam_mart_store/features/profile/domain/repositories/profile_repository_interface.dart';
-import 'package:sixam_mart_store/util/app_constants.dart';
+import 'package:wekala_vendor/api/api_client.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/profile/domain/models/profile_model.dart';
+import 'package:wekala_vendor/features/profile/domain/repositories/profile_repository_interface.dart';
+import 'package:wekala_vendor/util/app_constants.dart';
 
 class ProfileRepository implements ProfileRepositoryInterface {
   final ApiClient apiClient;
@@ -19,29 +19,48 @@ class ProfileRepository implements ProfileRepositoryInterface {
     if (response.statusCode == 200) {
       profileModel = ProfileModel.fromJson(response.body);
       if (profileModel.stores != null && profileModel.stores!.isNotEmpty) {
-        print('RECEIVED FROM API - Halal: ${profileModel.stores![0].isHalalActive}, Veg: ${profileModel.stores![0].veg}, Non-Veg: ${profileModel.stores![0].nonVeg}');
+        print(
+          'RECEIVED FROM API - Halal: ${profileModel.stores![0].isHalalActive}, Veg: ${profileModel.stores![0].veg}, Non-Veg: ${profileModel.stores![0].nonVeg}',
+        );
       }
     }
     return profileModel;
   }
 
   @override
-  Future<bool> updateProfile(ProfileModel userInfoModel, XFile? data, String token) async {
+  Future<bool> updateProfile(
+    ProfileModel userInfoModel,
+    XFile? data,
+    String token,
+  ) async {
     Map<String, String> fields = {};
     fields.addAll(<String, String>{
-      '_method': 'put', 'f_name': userInfoModel.fName!, 'l_name': userInfoModel.lName!,
-      'phone': userInfoModel.phone!, 'token': _getUserToken()
+      '_method': 'put',
+      'f_name': userInfoModel.fName!,
+      'l_name': userInfoModel.lName!,
+      'phone': userInfoModel.phone!,
+      'token': _getUserToken(),
     });
-    Response response = await apiClient.postMultipartData(AppConstants.updateProfileUri, fields, [MultipartBody('image', data)]);
+    Response response = await apiClient.postMultipartData(
+      AppConstants.updateProfileUri,
+      fields,
+      [MultipartBody('image', data)],
+    );
     return (response.statusCode == 200);
   }
 
   @override
   Future<ResponseModel> deleteVendor() async {
     ResponseModel responseModel;
-    Response response = await apiClient.deleteData(AppConstants.vendorRemoveUri, handleError: false);
+    Response response = await apiClient.deleteData(
+      AppConstants.vendorRemoveUri,
+      handleError: false,
+    );
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, 'your_account_remove_successfully'.tr);
+      responseModel = ResponseModel(
+        true,
+        'your_account_remove_successfully'.tr,
+      );
     } else {
       responseModel = ResponseModel(false, response.statusText);
     }
@@ -51,7 +70,9 @@ class ProfileRepository implements ProfileRepositoryInterface {
   @override
   void updateHeader(int? moduleID) {
     apiClient.updateHeader(
-      sharedPreferences.getString(AppConstants.token), sharedPreferences.getString(AppConstants.languageCode), moduleID,
+      sharedPreferences.getString(AppConstants.token),
+      sharedPreferences.getString(AppConstants.languageCode),
+      moduleID,
       sharedPreferences.getString(AppConstants.type),
     );
   }
@@ -84,5 +105,4 @@ class ProfileRepository implements ProfileRepositoryInterface {
   Future update(Map<String, dynamic> body) {
     throw UnimplementedError();
   }
-
 }

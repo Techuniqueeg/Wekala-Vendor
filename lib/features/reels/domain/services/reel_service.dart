@@ -1,26 +1,42 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/api/api_client.dart';
-import 'package:sixam_mart_store/features/reels/domain/models/reel_model.dart';
-import 'package:sixam_mart_store/features/reels/domain/repositories/reel_repository_interface.dart';
-import 'package:sixam_mart_store/features/reels/domain/services/reel_service_interface.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/api/api_client.dart';
+import 'package:wekala_vendor/features/reels/domain/models/reel_model.dart';
+import 'package:wekala_vendor/features/reels/domain/repositories/reel_repository_interface.dart';
+import 'package:wekala_vendor/features/reels/domain/services/reel_service_interface.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
 
 class ReelService implements ReelServiceInterface {
   final ReelRepositoryInterface reelRepositoryInterface;
   ReelService({required this.reelRepositoryInterface});
 
   @override
-  Future<ReelsModel?> getReelsList(String offset, String status, String sortBy, {String? search}) async {
-    return await reelRepositoryInterface.getReelsList(offset, status, sortBy, search: search);
+  Future<ReelsModel?> getReelsList(
+    String offset,
+    String status,
+    String sortBy, {
+    String? search,
+  }) async {
+    return await reelRepositoryInterface.getReelsList(
+      offset,
+      status,
+      sortBy,
+      search: search,
+    );
   }
 
   @override
-  Future<Response> storeReel(Map<String, String> body, List<MultipartBody> files) async {
+  Future<Response> storeReel(
+    Map<String, String> body,
+    List<MultipartBody> files,
+  ) async {
     return await reelRepositoryInterface.storeReel(body, files);
   }
 
   @override
-  Future<Response> updateReel(Map<String, String> body, List<MultipartBody> files) async {
+  Future<Response> updateReel(
+    Map<String, String> body,
+    List<MultipartBody> files,
+  ) async {
     return await reelRepositoryInterface.updateReel(body, files);
   }
 
@@ -38,7 +54,7 @@ class ReelService implements ReelServiceInterface {
   Future<ItemModel?> getReelAssignableItems() async {
     return await reelRepositoryInterface.getReelAssignableItems();
   }
-  
+
   @override
   Future<Reel?> getReelDetails(int reelId) async {
     return await reelRepositoryInterface.getReelDetails(reelId);

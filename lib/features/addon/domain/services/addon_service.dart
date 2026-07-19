@@ -1,7 +1,7 @@
-import 'package:sixam_mart_store/features/addon/domain/repositories/addon_repository_interface.dart';
-import 'package:sixam_mart_store/features/addon/domain/services/addon_service_interface.dart';
-import 'package:sixam_mart_store/features/addon/models/addon_category_model.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/features/addon/domain/repositories/addon_repository_interface.dart';
+import 'package:wekala_vendor/features/addon/domain/services/addon_service_interface.dart';
+import 'package:wekala_vendor/features/addon/models/addon_category_model.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
 
 class AddonService implements AddonServiceInterface {
   final AddonRepositoryInterface addonRepositoryInterface;
@@ -37,8 +37,9 @@ class AddonService implements AddonServiceInterface {
   }
 
   @override
-  Future<List<AddonCategoryModel>?> getAddonCategory({required int moduleId}) async{
+  Future<List<AddonCategoryModel>?> getAddonCategory({
+    required int moduleId,
+  }) async {
     return await addonRepositoryInterface.getAddonCategory(moduleId: moduleId);
   }
-
 }

@@ -1,9 +1,9 @@
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/wallet_payment_model.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/widthdrow_method_model.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/withdraw_model.dart';
-import 'package:sixam_mart_store/features/payment/domain/repositories/payment_repository_interface.dart';
-import 'package:sixam_mart_store/features/payment/domain/services/payment_service_interface.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/payment/domain/models/wallet_payment_model.dart';
+import 'package:wekala_vendor/features/payment/domain/models/widthdrow_method_model.dart';
+import 'package:wekala_vendor/features/payment/domain/models/withdraw_model.dart';
+import 'package:wekala_vendor/features/payment/domain/repositories/payment_repository_interface.dart';
+import 'package:wekala_vendor/features/payment/domain/services/payment_service_interface.dart';
 
 class PaymentService implements PaymentServiceInterface {
   final PaymentRepositoryInterface paymentRepositoryInterface;
@@ -40,15 +40,21 @@ class PaymentService implements PaymentServiceInterface {
   }
 
   @override
-  Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
-    return await paymentRepositoryInterface.makeCollectCashPayment(amount, paymentGatewayName);
+  Future<ResponseModel> makeCollectCashPayment(
+    double amount,
+    String paymentGatewayName,
+  ) async {
+    return await paymentRepositoryInterface.makeCollectCashPayment(
+      amount,
+      paymentGatewayName,
+    );
   }
 
   @override
   double pendingWithdraw(List<WithdrawModel>? withdrawList) {
     double pendingWithdraw = 0;
     for (var withdraw in withdrawList!) {
-      if(withdraw.status == 'Pending') {
+      if (withdraw.status == 'Pending') {
         pendingWithdraw = pendingWithdraw + withdraw.amount!;
       }
     }
@@ -59,11 +65,10 @@ class PaymentService implements PaymentServiceInterface {
   double withdrawn(List<WithdrawModel>? withdrawList) {
     double withdrawn = 0;
     for (var withdraw in withdrawList!) {
-      if(withdraw.status == 'Approved') {
+      if (withdraw.status == 'Approved') {
         withdrawn = withdrawn + withdraw.amount!;
       }
     }
     return withdrawn;
   }
-
 }

@@ -1,8 +1,8 @@
-import 'package:sixam_mart_store/features/profile/domain/models/profile_model.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/common/widgets/custom_snackbar_widget.dart';
+import 'package:wekala_vendor/features/profile/domain/models/profile_model.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/common/widgets/custom_snackbar_widget.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/features/forgot_password/domain/services/forgot_password_service_interface.dart';
+import 'package:wekala_vendor/features/forgot_password/domain/services/forgot_password_service_interface.dart';
 
 class ForgotPasswordController extends GetxController implements GetxService {
   final ForgotPasswordServiceInterface forgotPasswordServiceInterface;
@@ -14,10 +14,16 @@ class ForgotPasswordController extends GetxController implements GetxService {
   String _verificationCode = '';
   String get verificationCode => _verificationCode;
 
-  Future<bool> changePassword(ProfileModel updatedUserModel, String password) async {
+  Future<bool> changePassword(
+    ProfileModel updatedUserModel,
+    String password,
+  ) async {
     _isLoading = true;
     update();
-    bool isSuccess = await forgotPasswordServiceInterface.changePassword(updatedUserModel, password);
+    bool isSuccess = await forgotPasswordServiceInterface.changePassword(
+      updatedUserModel,
+      password,
+    );
     _isLoading = false;
     if (isSuccess) {
       Get.back();
@@ -30,7 +36,8 @@ class ForgotPasswordController extends GetxController implements GetxService {
   Future<ResponseModel> forgetPassword(String? email) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel = await forgotPasswordServiceInterface.forgetPassword(email);
+    ResponseModel responseModel = await forgotPasswordServiceInterface
+        .forgetPassword(email);
     _isLoading = false;
     update();
     return responseModel;
@@ -39,16 +46,23 @@ class ForgotPasswordController extends GetxController implements GetxService {
   Future<ResponseModel> verifyToken(String? email) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel = await forgotPasswordServiceInterface.verifyToken(email, _verificationCode);
+    ResponseModel responseModel = await forgotPasswordServiceInterface
+        .verifyToken(email, _verificationCode);
     _isLoading = false;
     update();
     return responseModel;
   }
 
-  Future<ResponseModel> resetPassword(String? resetToken, String? email, String password, String confirmPassword) async {
+  Future<ResponseModel> resetPassword(
+    String? resetToken,
+    String? email,
+    String password,
+    String confirmPassword,
+  ) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel = await forgotPasswordServiceInterface.resetPassword(resetToken, email, password, confirmPassword);
+    ResponseModel responseModel = await forgotPasswordServiceInterface
+        .resetPassword(resetToken, email, password, confirmPassword);
     _isLoading = false;
     update();
     return responseModel;
@@ -58,5 +72,4 @@ class ForgotPasswordController extends GetxController implements GetxService {
     _verificationCode = query;
     update();
   }
-
 }

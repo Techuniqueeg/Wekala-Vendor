@@ -1,7 +1,9 @@
-import 'package:sixam_mart_store/features/disbursement/domain/repositories/disbursement_repository_interface.dart';
-import 'package:sixam_mart_store/features/disbursement/domain/services/disbursement_service_interface.dart';
-import 'package:sixam_mart_store/features/disbursement/domain/models/disbursement_method_model.dart' as disburse;
-import 'package:sixam_mart_store/features/disbursement/domain/models/disbursement_report_model.dart' as report;
+import 'package:wekala_vendor/features/disbursement/domain/repositories/disbursement_repository_interface.dart';
+import 'package:wekala_vendor/features/disbursement/domain/services/disbursement_service_interface.dart';
+import 'package:wekala_vendor/features/disbursement/domain/models/disbursement_method_model.dart'
+    as disburse;
+import 'package:wekala_vendor/features/disbursement/domain/models/disbursement_report_model.dart'
+    as report;
 
 class DisbursementService implements DisbursementServiceInterface {
   final DisbursementRepositoryInterface disbursementRepositoryInterface;
@@ -28,8 +30,9 @@ class DisbursementService implements DisbursementServiceInterface {
   }
 
   @override
-  Future<report.DisbursementReportModel?> getDisbursementReport(int offset) async {
+  Future<report.DisbursementReportModel?> getDisbursementReport(
+    int offset,
+  ) async {
     return await disbursementRepositoryInterface.getDisbursementReport(offset);
   }
-
 }

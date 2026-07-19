@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 import 'package:video_player/video_player.dart';
 
 class CustomVideoPlayerPage extends StatelessWidget {
@@ -68,10 +68,18 @@ class CustomVideoPlayerWidget extends StatefulWidget {
   final BorderRadius? borderRadius;
   final Color? backgroundColor;
 
-  const CustomVideoPlayerWidget({super.key, required this.filePath, this.autoPlay = true, this.isNetwork = false, this.borderRadius, this.backgroundColor,});
+  const CustomVideoPlayerWidget({
+    super.key,
+    required this.filePath,
+    this.autoPlay = true,
+    this.isNetwork = false,
+    this.borderRadius,
+    this.backgroundColor,
+  });
 
   @override
-  State<CustomVideoPlayerWidget> createState() => _CustomVideoPlayerWidgetState();
+  State<CustomVideoPlayerWidget> createState() =>
+      _CustomVideoPlayerWidgetState();
 }
 
 class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
@@ -83,21 +91,26 @@ class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
   void initState() {
     super.initState();
 
-    _controller = widget.isNetwork ? VideoPlayerController.networkUrl(Uri.parse(widget.filePath)) : VideoPlayerController.file(File(widget.filePath));
-    _initializeVideo = _controller.initialize().then((_) async {
-      await _controller.setLooping(false);
-      if (widget.autoPlay) {
-        await _controller.play();
-      }
-      if (mounted) {
-        setState(() {});
-      }
-    }).catchError((Object error) {
-      _initializationError = error;
-      if (mounted) {
-        setState(() {});
-      }
-    });
+    _controller = widget.isNetwork
+        ? VideoPlayerController.networkUrl(Uri.parse(widget.filePath))
+        : VideoPlayerController.file(File(widget.filePath));
+    _initializeVideo = _controller
+        .initialize()
+        .then((_) async {
+          await _controller.setLooping(false);
+          if (widget.autoPlay) {
+            await _controller.play();
+          }
+          if (mounted) {
+            setState(() {});
+          }
+        })
+        .catchError((Object error) {
+          _initializationError = error;
+          if (mounted) {
+            setState(() {});
+          }
+        });
   }
 
   @override
@@ -111,7 +124,8 @@ class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
       return false;
     }
 
-    return !value.isPlaying && value.position >= (value.duration - const Duration(milliseconds: 200));
+    return !value.isPlaying &&
+        value.position >= (value.duration - const Duration(milliseconds: 200));
   }
 
   String _formatDuration(Duration duration) {
@@ -158,7 +172,8 @@ class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final BorderRadius borderRadius = widget.borderRadius ?? BorderRadius.circular(Dimensions.radiusSmall);
+    final BorderRadius borderRadius =
+        widget.borderRadius ?? BorderRadius.circular(Dimensions.radiusSmall);
 
     return FutureBuilder<void>(
       future: _initializeVideo,
@@ -188,7 +203,8 @@ class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
           );
         }
 
-        if (snapshot.connectionState != ConnectionState.done || !_controller.value.isInitialized) {
+        if (snapshot.connectionState != ConnectionState.done ||
+            !_controller.value.isInitialized) {
           return _VideoPlayerStatusView(
             borderRadius: borderRadius,
             backgroundColor: widget.backgroundColor ?? Colors.black,
@@ -210,7 +226,9 @@ class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
                 GestureDetector(
                   onTap: _togglePlayback,
                   child: AspectRatio(
-                    aspectRatio: videoValue.aspectRatio == 0 ? 16 / 9 : videoValue.aspectRatio,
+                    aspectRatio: videoValue.aspectRatio == 0
+                        ? 16 / 9
+                        : videoValue.aspectRatio,
                     child: ClipRRect(
                       borderRadius: borderRadius,
                       child: Stack(
@@ -231,7 +249,9 @@ class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
                                 onTap: _togglePlayback,
                                 customBorder: const CircleBorder(),
                                 child: Padding(
-                                  padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                                  padding: const EdgeInsets.all(
+                                    Dimensions.paddingSizeDefault,
+                                  ),
                                   child: Icon(
                                     isCompleted
                                         ? Icons.replay_rounded
@@ -271,7 +291,9 @@ class _CustomVideoPlayerWidgetState extends State<CustomVideoPlayerWidget> {
                       ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        borderRadius: BorderRadius.circular(
+                          Dimensions.radiusSmall,
+                        ),
                       ),
                       child: Text(
                         _playbackLabel(videoValue),

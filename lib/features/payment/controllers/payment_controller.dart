@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/bank_info_body_model.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/wallet_payment_model.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/widthdrow_method_model.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/withdraw_model.dart';
-import 'package:sixam_mart_store/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_store/util/styles.dart';
-import 'package:sixam_mart_store/common/widgets/custom_snackbar_widget.dart';
+import 'package:wekala_vendor/features/payment/domain/models/bank_info_body_model.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/payment/domain/models/wallet_payment_model.dart';
+import 'package:wekala_vendor/features/payment/domain/models/widthdrow_method_model.dart';
+import 'package:wekala_vendor/features/payment/domain/models/withdraw_model.dart';
+import 'package:wekala_vendor/features/profile/controllers/profile_controller.dart';
+import 'package:wekala_vendor/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/custom_snackbar_widget.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/features/payment/domain/services/payment_service_interface.dart';
+import 'package:wekala_vendor/features/payment/domain/services/payment_service_interface.dart';
 
 class PaymentController extends GetxController implements GetxService {
   final PaymentServiceInterface paymentServiceInterface;
@@ -67,26 +67,35 @@ class PaymentController extends GetxController implements GetxService {
   String? _digitalPaymentName;
   String? get digitalPaymentName => _digitalPaymentName;
 
-  Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
+  Future<ResponseModel> makeCollectCashPayment(
+    double amount,
+    String paymentGatewayName,
+  ) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel = await paymentServiceInterface.makeCollectCashPayment(amount, paymentGatewayName);
+    ResponseModel responseModel = await paymentServiceInterface
+        .makeCollectCashPayment(amount, paymentGatewayName);
     _isLoading = false;
     update();
     return responseModel;
   }
 
-  void setMethod({bool isUpdate = true}){
+  void setMethod({bool isUpdate = true}) {
     _methodList = [];
     _textControllerList = [];
     _methodFields = [];
     _focusList = [];
-    if(widthDrawMethods != null && widthDrawMethods!.isNotEmpty){
-      for(int i=0; i< widthDrawMethods!.length; i++){
-        _methodList.add(DropdownMenuItem<int>(value: i, child: SizedBox(
-          width: Get.context!.width-100,
-          child: Text(widthDrawMethods![i].methodName!, style: robotoBold),
-        )));
+    if (widthDrawMethods != null && widthDrawMethods!.isNotEmpty) {
+      for (int i = 0; i < widthDrawMethods!.length; i++) {
+        _methodList.add(
+          DropdownMenuItem<int>(
+            value: i,
+            child: SizedBox(
+              width: Get.context!.width - 100,
+              child: Text(widthDrawMethods![i].methodName!, style: robotoBold),
+            ),
+          ),
+        );
       }
       _textControllerList = [];
       _methodFields = [];
@@ -96,7 +105,7 @@ class PaymentController extends GetxController implements GetxService {
         _focusList.add(FocusNode());
       }
     }
-    if(isUpdate) {
+    if (isUpdate) {
       update();
     }
   }
@@ -108,8 +117,10 @@ class PaymentController extends GetxController implements GetxService {
   Future<void> updateBankInfo(BankInfoBodyModel bankInfoBody) async {
     _isLoading = true;
     update();
-    bool isSuccess = await paymentServiceInterface.updateBankInfo(bankInfoBody.toJson());
-    if(isSuccess) {
+    bool isSuccess = await paymentServiceInterface.updateBankInfo(
+      bankInfoBody.toJson(),
+    );
+    if (isSuccess) {
       Get.find<ProfileController>().getProfile();
       Get.back();
       showCustomSnackBar('bank_info_updated'.tr, isError: false);
@@ -119,8 +130,9 @@ class PaymentController extends GetxController implements GetxService {
   }
 
   Future<void> getWithdrawList() async {
-    List<WithdrawModel>? withdrawList = await paymentServiceInterface.getWithdrawList();
-    if(withdrawList != null) {
+    List<WithdrawModel>? withdrawList = await paymentServiceInterface
+        .getWithdrawList();
+    if (withdrawList != null) {
       _withdrawList = [];
       _allWithdrawList = [];
       _pendingWithdraw = 0;
@@ -134,8 +146,9 @@ class PaymentController extends GetxController implements GetxService {
   }
 
   Future<List<WidthDrawMethodModel>?> getWithdrawMethodList() async {
-    List<WidthDrawMethodModel>? widthDrawMethods = await paymentServiceInterface.getWithdrawMethodList();
-    if(widthDrawMethods != null) {
+    List<WidthDrawMethodModel>? widthDrawMethods = await paymentServiceInterface
+        .getWithdrawMethodList();
+    if (widthDrawMethods != null) {
       _widthDrawMethods = [];
       _widthDrawMethods!.addAll(widthDrawMethods);
     }
@@ -150,8 +163,9 @@ class PaymentController extends GetxController implements GetxService {
 
   Future<void> getWalletPaymentList() async {
     _transactions = null;
-    List<Transactions>? transactions = await paymentServiceInterface.getWalletPaymentList();
-    if(transactions != null) {
+    List<Transactions>? transactions = await paymentServiceInterface
+        .getWalletPaymentList();
+    if (transactions != null) {
       _transactions = [];
       _transactions!.addAll(transactions);
     }
@@ -162,11 +176,11 @@ class PaymentController extends GetxController implements GetxService {
     _adjustmentLoading = true;
     update();
     bool isSuccess = await paymentServiceInterface.makeWalletAdjustment();
-    if(isSuccess) {
+    if (isSuccess) {
       Get.back();
       Get.find<ProfileController>().getProfile();
       showCustomSnackBar('wallet_adjustment_successfully'.tr, isError: false);
-    }else {
+    } else {
       Get.back();
     }
     _adjustmentLoading = false;
@@ -176,11 +190,11 @@ class PaymentController extends GetxController implements GetxService {
   void filterWithdrawList(int index) {
     _filterIndex = index;
     _withdrawList = [];
-    if(index == 0) {
+    if (index == 0) {
       _withdrawList!.addAll(_allWithdrawList);
-    }else {
+    } else {
       for (var withdraw in _allWithdrawList) {
-        if(withdraw.status == _statusList[index]) {
+        if (withdraw.status == _statusList[index]) {
           _withdrawList!.add(withdraw);
         }
       }
@@ -192,7 +206,7 @@ class PaymentController extends GetxController implements GetxService {
     _isLoading = true;
     update();
     bool isSuccess = await paymentServiceInterface.requestWithdraw(data);
-    if(isSuccess) {
+    if (isSuccess) {
       Get.back();
       getWithdrawList();
       Get.find<ProfileController>().getProfile();
@@ -202,16 +216,15 @@ class PaymentController extends GetxController implements GetxService {
     update();
   }
 
-  void setPaymentIndex(int index){
+  void setPaymentIndex(int index) {
     _paymentIndex = index;
     update();
   }
 
-  void changeDigitalPaymentName(String? name, {bool canUpdate = true}){
+  void changeDigitalPaymentName(String? name, {bool canUpdate = true}) {
     _digitalPaymentName = name;
-    if(canUpdate) {
+    if (canUpdate) {
       update();
     }
   }
-
 }

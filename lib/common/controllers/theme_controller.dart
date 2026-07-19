@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart';
-import 'package:sixam_mart_store/util/app_constants.dart';
+import 'package:wekala_vendor/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,8 +25,12 @@ class ThemeController extends GetxController {
   }
 
   void _loadCurrentTheme() async {
-    _lightMap = await rootBundle.loadString('assets/json/map_light_mode_style.json');
-    _darkMap = await rootBundle.loadString('assets/json/map_dark_mode_style.json');
+    _lightMap = await rootBundle.loadString(
+      'assets/json/map_light_mode_style.json',
+    );
+    _darkMap = await rootBundle.loadString(
+      'assets/json/map_dark_mode_style.json',
+    );
     _darkTheme = sharedPreferences.getBool(AppConstants.theme) ?? false;
     update();
   }

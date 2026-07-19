@@ -1,6 +1,6 @@
-import 'package:sixam_mart_store/common/widgets/details_custom_card.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/details_custom_card.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 import 'package:flutter/material.dart';
 
 class ProfileCardWidget extends StatelessWidget {
@@ -10,18 +10,31 @@ class ProfileCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(child: DetailsCustomCard(
-      height: 100,
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(data, style: robotoMedium.copyWith(
-          fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor,
-        )),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
+    return Expanded(
+      child: DetailsCustomCard(
+        height: 100,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              data,
+              style: robotoMedium.copyWith(
+                fontSize: Dimensions.fontSizeExtraLarge,
+                color: Theme.of(context).primaryColor,
+              ),
+            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        Text(title, style: robotoRegular.copyWith(
-          fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
-        )),
-      ]),
-    ));
+            Text(
+              title,
+              style: robotoRegular.copyWith(
+                fontSize: Dimensions.fontSizeSmall,
+                color: Theme.of(context).disabledColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

@@ -1,12 +1,12 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart_store/features/address/domain/models/zone_model.dart';
-import 'package:sixam_mart_store/features/auth/domain/models/module_model.dart';
-import 'package:sixam_mart_store/features/address/domain/models/prediction_model.dart';
-import 'package:sixam_mart_store/features/address/domain/models/zone_response_model.dart';
-import 'package:sixam_mart_store/features/address/domain/repositories/address_repository_interface.dart';
-import 'package:sixam_mart_store/features/address/domain/services/address_service_interface.dart';
+import 'package:wekala_vendor/features/address/domain/models/zone_model.dart';
+import 'package:wekala_vendor/features/auth/domain/models/module_model.dart';
+import 'package:wekala_vendor/features/address/domain/models/prediction_model.dart';
+import 'package:wekala_vendor/features/address/domain/models/zone_response_model.dart';
+import 'package:wekala_vendor/features/address/domain/repositories/address_repository_interface.dart';
+import 'package:wekala_vendor/features/address/domain/services/address_service_interface.dart';
 
 class AddressService implements AddressServiceInterface {
   final AddressRepositoryInterface addressRepositoryInterface;
@@ -60,9 +60,9 @@ class AddressService implements AddressServiceInterface {
   @override
   LatLng? setRestaurantLocation(ZoneResponseModel response, LatLng location) {
     LatLng? restaurantLocation;
-    if(response.isSuccess && response.zoneIds.isNotEmpty) {
+    if (response.isSuccess && response.zoneIds.isNotEmpty) {
       restaurantLocation = location;
-    }else {
+    } else {
       restaurantLocation = null;
     }
     return restaurantLocation;
@@ -71,20 +71,25 @@ class AddressService implements AddressServiceInterface {
   @override
   List<int>? setZoneIds(ZoneResponseModel response) {
     List<int>? zoneIds;
-    if(response.isSuccess && response.zoneIds.isNotEmpty) {
+    if (response.isSuccess && response.zoneIds.isNotEmpty) {
       zoneIds = response.zoneIds;
-    }else {
+    } else {
       zoneIds = null;
     }
     return zoneIds;
   }
 
   @override
-  int? setSelectedZoneIndex(ZoneResponseModel response, List<int>? zoneIds, int? selectedZoneIndex, List<ZoneModel>? zoneList) {
+  int? setSelectedZoneIndex(
+    ZoneResponseModel response,
+    List<int>? zoneIds,
+    int? selectedZoneIndex,
+    List<ZoneModel>? zoneList,
+  ) {
     int? zoneIndex = selectedZoneIndex;
-    if(response.isSuccess && response.zoneIds.isNotEmpty) {
-      for(int index = 0; index < zoneList!.length; index++) {
-        if(zoneIds!.contains(zoneList[index].id)) {
+    if (response.isSuccess && response.zoneIds.isNotEmpty) {
+      for (int index = 0; index < zoneList!.length; index++) {
+        if (zoneIds!.contains(zoneList[index].id)) {
           zoneIndex = index;
           break;
         }
@@ -94,28 +99,53 @@ class AddressService implements AddressServiceInterface {
   }
 
   @override
-  Future<Position> getPosition(LatLng? defaultLatLng, LatLng configLatLng) async {
+  Future<Position> getPosition(
+    LatLng? defaultLatLng,
+    LatLng configLatLng,
+  ) async {
     Position myPosition;
     try {
-      Position newLocalData = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.high,));
+      Position newLocalData = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
+      );
       myPosition = newLocalData;
-    }catch(e) {
+    } catch (e) {
       myPosition = Position(
-        latitude: defaultLatLng != null ? defaultLatLng.latitude : configLatLng.latitude,
-        longitude: defaultLatLng != null ? defaultLatLng.longitude : configLatLng.longitude,
-        timestamp: DateTime.now(), accuracy: 1, altitude: 1, heading: 1, speed: 1, speedAccuracy: 1, altitudeAccuracy: 1, headingAccuracy: 1,
+        latitude: defaultLatLng != null
+            ? defaultLatLng.latitude
+            : configLatLng.latitude,
+        longitude: defaultLatLng != null
+            ? defaultLatLng.longitude
+            : configLatLng.longitude,
+        timestamp: DateTime.now(),
+        accuracy: 1,
+        altitude: 1,
+        heading: 1,
+        speed: 1,
+        speedAccuracy: 1,
+        altitudeAccuracy: 1,
+        headingAccuracy: 1,
       );
     }
     return myPosition;
   }
 
   @override
-  void handleMapAnimation(GoogleMapController? mapController, Position myPosition) {
+  void handleMapAnimation(
+    GoogleMapController? mapController,
+    Position myPosition,
+  ) {
     if (mapController != null) {
-      mapController.animateCamera(CameraUpdate.newCameraPosition(
-        CameraPosition(target: LatLng(myPosition.latitude, myPosition.longitude), zoom: 17),
-      ));
+      mapController.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: LatLng(myPosition.latitude, myPosition.longitude),
+            zoom: 17,
+          ),
+        ),
+      );
     }
   }
-
 }

@@ -1,6 +1,6 @@
-import 'package:sixam_mart_store/features/campaign/domain/models/campaign_model.dart';
-import 'package:sixam_mart_store/features/campaign/domain/repositories/campaign_repository_interface.dart';
-import 'package:sixam_mart_store/features/campaign/domain/services/campaign_service_interface.dart';
+import 'package:wekala_vendor/features/campaign/domain/models/campaign_model.dart';
+import 'package:wekala_vendor/features/campaign/domain/repositories/campaign_repository_interface.dart';
+import 'package:wekala_vendor/features/campaign/domain/services/campaign_service_interface.dart';
 
 class CampaignService implements CampaignServiceInterface {
   final CampaignRepositoryInterface campaignRepositoryInterface;
@@ -22,18 +22,20 @@ class CampaignService implements CampaignServiceInterface {
   }
 
   @override
-  List<CampaignModel>? filterCampaign(String status, List<CampaignModel> allCampaignList) {
+  List<CampaignModel>? filterCampaign(
+    String status,
+    List<CampaignModel> allCampaignList,
+  ) {
     List<CampaignModel>? campaignList = [];
-    if(status == 'joined') {
+    if (status == 'joined') {
       for (var campaign in allCampaignList) {
-        if(campaign.isJoined!) {
+        if (campaign.isJoined!) {
           campaignList.add(campaign);
         }
       }
-    }else {
+    } else {
       campaignList.addAll(allCampaignList);
     }
     return campaignList;
   }
-
 }

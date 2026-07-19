@@ -1,8 +1,8 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class CustomDropdownButton extends StatefulWidget {
   final List<String>? items;
@@ -41,19 +41,21 @@ class CustomDropdownButton extends StatefulWidget {
 }
 
 class _CustomDropdownButtonState extends State<CustomDropdownButton> {
-
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: widget.backgroundColor ?? Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(widget.borderRadius ?? Dimensions.radiusDefault),
+        borderRadius: BorderRadius.circular(
+          widget.borderRadius ?? Dimensions.radiusDefault,
+        ),
       ),
       child: DropdownButtonFormField2<String>(
-
         isExpanded: true,
         decoration: InputDecoration(
-          contentPadding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+          contentPadding: const EdgeInsets.symmetric(
+            vertical: Dimensions.paddingSizeSmall,
+          ),
           focusedBorder: _border(),
           enabledBorder: _border(),
           disabledBorder: _border(),
@@ -65,26 +67,33 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
           style: robotoRegular.copyWith(color: Colors.grey),
         ),
         value: widget.selectedValue,
-        items: (widget.dropdownMenuItems ?? widget.items?.map((item) => DropdownMenuItem<String>(
-          value: item,
-          child: Text(
-            item.tr, style: robotoRegular,
-          ),
-        )).toList()) ?? [
-          DropdownMenuItem<String>(
-            value: null,
-            child: Text(
-              'no_data_available'.tr,
-              style: robotoRegular.copyWith(color: Colors.grey),
-            ),
-          )
-        ],
-        validator: widget.validator ?? (value) {
-          if (value == null) {
-            return 'please_select_an_option'.tr;
-          }
-          return null;
-        },
+        items:
+            (widget.dropdownMenuItems ??
+                widget.items
+                    ?.map(
+                      (item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(item.tr, style: robotoRegular),
+                      ),
+                    )
+                    .toList()) ??
+            [
+              DropdownMenuItem<String>(
+                value: null,
+                child: Text(
+                  'no_data_available'.tr,
+                  style: robotoRegular.copyWith(color: Colors.grey),
+                ),
+              ),
+            ],
+        validator:
+            widget.validator ??
+            (value) {
+              if (value == null) {
+                return 'please_select_an_option'.tr;
+              }
+              return null;
+            },
         onChanged: widget.onChanged,
         onSaved: widget.onSaved,
         selectedItemBuilder: widget.selectedItemBuilder,
@@ -92,7 +101,11 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
           padding: EdgeInsets.only(right: 8),
         ),
         iconStyleData: IconStyleData(
-          icon: Icon(Icons.arrow_drop_down, color: Theme.of(context).disabledColor, size: 30),
+          icon: Icon(
+            Icons.arrow_drop_down,
+            color: Theme.of(context).disabledColor,
+            size: 30,
+          ),
         ),
         dropdownStyleData: DropdownStyleData(
           maxHeight: 300,
@@ -109,8 +122,15 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
 
   OutlineInputBorder _border() {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? Dimensions.radiusDefault)),
-      borderSide: BorderSide(width: 1, color: widget.isBorder ? Theme.of(context).disabledColor.withValues(alpha: 0.2) : Colors.transparent),
+      borderRadius: BorderRadius.all(
+        Radius.circular(widget.borderRadius ?? Dimensions.radiusDefault),
+      ),
+      borderSide: BorderSide(
+        width: 1,
+        color: widget.isBorder
+            ? Theme.of(context).disabledColor.withValues(alpha: 0.2)
+            : Colors.transparent,
+      ),
     );
   }
 }

@@ -1,15 +1,15 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/features/ai/domain/models/attribute_data_model.dart';
-import 'package:sixam_mart_store/features/ai/domain/services/ai_service_interface.dart';
-import 'package:sixam_mart_store/features/ai/domain/models/other_data_model.dart';
-import 'package:sixam_mart_store/features/ai/domain/models/title_des_model.dart';
-import 'package:sixam_mart_store/features/ai/domain/models/title_suggestion_model.dart';
-import 'package:sixam_mart_store/features/ai/domain/models/variation_data_model.dart';
+import 'package:wekala_vendor/features/ai/domain/models/attribute_data_model.dart';
+import 'package:wekala_vendor/features/ai/domain/services/ai_service_interface.dart';
+import 'package:wekala_vendor/features/ai/domain/models/other_data_model.dart';
+import 'package:wekala_vendor/features/ai/domain/models/title_des_model.dart';
+import 'package:wekala_vendor/features/ai/domain/models/title_suggestion_model.dart';
+import 'package:wekala_vendor/features/ai/domain/models/variation_data_model.dart';
 import 'package:path/path.dart' as path;
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:sixam_mart_store/features/profile/controllers/profile_controller.dart';
+import 'package:wekala_vendor/features/profile/controllers/profile_controller.dart';
 
 class AiController extends GetxController implements GetxService {
   final AiServiceInterface aiServiceInterface;
@@ -51,38 +51,48 @@ class AiController extends GetxController implements GetxService {
   String _requestType = '';
   String get requestType => _requestType;
 
-  void setRequestType(String type, {bool willUpdate = true}){
+  void setRequestType(String type, {bool willUpdate = true}) {
     _requestType = type;
-    if(willUpdate) {
+    if (willUpdate) {
       update();
     }
   }
 
-  void setKeyWord(String? name, {bool willUpdate = true}){
+  void setKeyWord(String? name, {bool willUpdate = true}) {
     _keyWordList.add(name);
-    if(willUpdate) {
+    if (willUpdate) {
       update();
     }
   }
 
-  void initializeKeyWords(){
+  void initializeKeyWords() {
     _keyWordList = [];
   }
 
-  void removeKeyWord(int index){
+  void removeKeyWord(int index) {
     _keyWordList.removeAt(index);
     update();
   }
 
-  Future<void> generateTitleAndDes({required String title, required String langCode}) async {
+  Future<void> generateTitleAndDes({
+    required String title,
+    required String langCode,
+  }) async {
     _titleLoading = true;
     update();
 
     TitleDesModel? titleDesModel = await aiServiceInterface.generateTitleAndDes(
-      title: title, langCode: langCode, storeId: Get.find<ProfileController>().profileModel!.id.toString(),
-      moduleType: Get.find<ProfileController>().profileModel!.stores![0].module!.moduleType!, generateFrom: _requestType,
+      title: title,
+      langCode: langCode,
+      storeId: Get.find<ProfileController>().profileModel!.id.toString(),
+      moduleType: Get.find<ProfileController>()
+          .profileModel!
+          .stores![0]
+          .module!
+          .moduleType!,
+      generateFrom: _requestType,
     );
-    if(titleDesModel != null){
+    if (titleDesModel != null) {
       _titleDesModel = titleDesModel;
     }
 
@@ -90,16 +100,27 @@ class AiController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> generateOtherData({required String title, required String description}) async {
+  Future<void> generateOtherData({
+    required String title,
+    required String description,
+  }) async {
     _otherDataLoading = true;
     update();
 
     OtherDataModel? otherDataModel = await aiServiceInterface.generateOtherData(
-      title: title, description: description, storeId: Get.find<ProfileController>().profileModel!.id.toString(),
-      moduleType: Get.find<ProfileController>().profileModel!.stores![0].module!.moduleType!, generateFrom: _requestType,
-      moduleId: Get.find<ProfileController>().profileModel!.stores![0].module!.id!,
+      title: title,
+      description: description,
+      storeId: Get.find<ProfileController>().profileModel!.id.toString(),
+      moduleType: Get.find<ProfileController>()
+          .profileModel!
+          .stores![0]
+          .module!
+          .moduleType!,
+      generateFrom: _requestType,
+      moduleId:
+          Get.find<ProfileController>().profileModel!.stores![0].module!.id!,
     );
-    if(otherDataModel != null){
+    if (otherDataModel != null) {
       _otherDataModel = otherDataModel;
     }
 
@@ -107,15 +128,26 @@ class AiController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> generateVariationData({required String title, required String description}) async {
+  Future<void> generateVariationData({
+    required String title,
+    required String description,
+  }) async {
     _variationDataLoading = true;
     update();
 
-    VariationDataModel? variationDataModel = await aiServiceInterface.generateVariationData(
-      title: title, description: description, storeId: Get.find<ProfileController>().profileModel!.id.toString(),
-      moduleType: Get.find<ProfileController>().profileModel!.stores![0].module!.moduleType!, generateFrom: _requestType,
-    );
-    if(variationDataModel != null){
+    VariationDataModel? variationDataModel = await aiServiceInterface
+        .generateVariationData(
+          title: title,
+          description: description,
+          storeId: Get.find<ProfileController>().profileModel!.id.toString(),
+          moduleType: Get.find<ProfileController>()
+              .profileModel!
+              .stores![0]
+              .module!
+              .moduleType!,
+          generateFrom: _requestType,
+        );
+    if (variationDataModel != null) {
       _variationDataModel = variationDataModel;
     }
 
@@ -123,16 +155,27 @@ class AiController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> generateAttributeData({required String title, required String description}) async {
+  Future<void> generateAttributeData({
+    required String title,
+    required String description,
+  }) async {
     _variationDataLoading = true;
     update();
 
-    AttributeDataModel? attributeDataModel = await aiServiceInterface.generateAttributeData(
-      title: title, description: description, storeId: Get.find<ProfileController>().profileModel!.id.toString(),
-      moduleType: Get.find<ProfileController>().profileModel!.stores![0].module!.moduleType!, generateFrom: _requestType,
-    );
+    AttributeDataModel? attributeDataModel = await aiServiceInterface
+        .generateAttributeData(
+          title: title,
+          description: description,
+          storeId: Get.find<ProfileController>().profileModel!.id.toString(),
+          moduleType: Get.find<ProfileController>()
+              .profileModel!
+              .stores![0]
+              .module!
+              .moduleType!,
+          generateFrom: _requestType,
+        );
 
-    if(attributeDataModel != null){
+    if (attributeDataModel != null) {
       _attributeDataModel = attributeDataModel;
     }
 
@@ -146,14 +189,21 @@ class AiController extends GetxController implements GetxService {
 
     String keyWord = '';
     for (var element in _keyWordList) {
-      keyWord = keyWord + (keyWord.isEmpty ? '' : ',') + element!.replaceAll(' ', '');
+      keyWord =
+          keyWord + (keyWord.isEmpty ? '' : ',') + element!.replaceAll(' ', '');
     }
 
-    TitleSuggestionModel? titleSuggestionModel = await aiServiceInterface.generateTitleSuggestions(
-      keywords: keyWord, storeId: Get.find<ProfileController>().profileModel!.id.toString(),
-      moduleType: Get.find<ProfileController>().profileModel!.stores![0].module!.moduleType!,
-    );
-    if(titleSuggestionModel != null){
+    TitleSuggestionModel? titleSuggestionModel = await aiServiceInterface
+        .generateTitleSuggestions(
+          keywords: keyWord,
+          storeId: Get.find<ProfileController>().profileModel!.id.toString(),
+          moduleType: Get.find<ProfileController>()
+              .profileModel!
+              .stores![0]
+              .module!
+              .moduleType!,
+        );
+    if (titleSuggestionModel != null) {
       _titleSuggestionModel = titleSuggestionModel;
     }
 
@@ -165,33 +215,46 @@ class AiController extends GetxController implements GetxService {
     _imageLoading = true;
     update();
 
-    XFile compressedImage = await compressImageFile(imageFile: File(image.path), quality: 10, format: CompressFormat.jpeg);
+    XFile compressedImage = await compressImageFile(
+      imageFile: File(image.path),
+      quality: 10,
+      format: CompressFormat.jpeg,
+    );
 
-    Response response = await aiServiceInterface.generateFromImage(image: compressedImage);
+    Response response = await aiServiceInterface.generateFromImage(
+      image: compressedImage,
+    );
 
     _imageLoading = false;
     update();
     return response;
   }
 
-  Future<XFile> compressImageFile({required File imageFile, int quality = 80, CompressFormat format = CompressFormat.jpeg}) async {
-
+  Future<XFile> compressImageFile({
+    required File imageFile,
+    int quality = 80,
+    CompressFormat format = CompressFormat.jpeg,
+  }) async {
     DateTime time = DateTime.now();
-    final String targetPath = path.join(Directory.systemTemp.path, 'imagetemp-${format.name}-$quality-${time.second}.${format.name}');
-
-    final XFile? compressedImageFile = await FlutterImageCompress.compressAndGetFile(
-      imageFile.path,
-      targetPath,
-      quality: quality,
-      format: format,
-      minHeight: 800, minWidth: 800,
+    final String targetPath = path.join(
+      Directory.systemTemp.path,
+      'imagetemp-${format.name}-$quality-${time.second}.${format.name}',
     );
 
-    if (compressedImageFile == null){
+    final XFile? compressedImageFile =
+        await FlutterImageCompress.compressAndGetFile(
+          imageFile.path,
+          targetPath,
+          quality: quality,
+          format: format,
+          minHeight: 800,
+          minWidth: 800,
+        );
+
+    if (compressedImageFile == null) {
       throw ("Image compression failed! Please try again.");
     }
     debugPrint("Compressed image saved to: ${compressedImageFile.path}");
     return compressedImageFile;
   }
-
 }

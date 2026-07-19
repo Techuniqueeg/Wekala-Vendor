@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/features/business/domain/models/business_plan_body.dart';
-import 'package:sixam_mart_store/features/business/domain/services/business_service_interface.dart';
+import 'package:wekala_vendor/features/business/domain/models/business_plan_body.dart';
+import 'package:wekala_vendor/features/business/domain/services/business_service_interface.dart';
 
 class BusinessController extends GetxController implements GetxService {
   final BusinessServiceInterface businessServiceInterface;
@@ -21,28 +21,47 @@ class BusinessController extends GetxController implements GetxService {
   bool _freeTrialExpand = false;
   bool get freeTrialExpand => _freeTrialExpand;
 
-  void changeDigitalPaymentName(String? name, {bool canUpdate = true}){
+  void changeDigitalPaymentName(String? name, {bool canUpdate = true}) {
     _digitalPaymentName = name;
-    if(canUpdate) {
+    if (canUpdate) {
       update();
     }
   }
 
-  void setPaymentIndex(int index){
+  void setPaymentIndex(int index) {
     _paymentIndex = index;
     update();
   }
 
-  Future<void> submitBusinessPlan({required int storeId, required int? packageId})async {
+  Future<void> submitBusinessPlan({
+    required int storeId,
+    required int? packageId,
+  }) async {
     _isLoading = true;
     update();
 
-    if(packageId != null) {
+    if (packageId != null) {
       _businessPlanStatus = 'payment';
-      _businessPlanStatus = await businessServiceInterface.processesBusinessPlan(_businessPlanStatus, _paymentIndex, storeId, _digitalPaymentName, packageId);
+      _businessPlanStatus = await businessServiceInterface
+          .processesBusinessPlan(
+            _businessPlanStatus,
+            _paymentIndex,
+            storeId,
+            _digitalPaymentName,
+            packageId,
+          );
     } else {
       String businessPlan = 'commission';
-      await businessServiceInterface.setUpBusinessPlan(BusinessPlanBody(businessPlan: businessPlan, storeId: storeId.toString()), _digitalPaymentName, businessPlanStatus, storeId, packageId);
+      await businessServiceInterface.setUpBusinessPlan(
+        BusinessPlanBody(
+          businessPlan: businessPlan,
+          storeId: storeId.toString(),
+        ),
+        _digitalPaymentName,
+        businessPlanStatus,
+        storeId,
+        packageId,
+      );
     }
 
     _isLoading = false;
@@ -53,5 +72,4 @@ class BusinessController extends GetxController implements GetxService {
     _freeTrialExpand = !_freeTrialExpand;
     update();
   }
-
 }

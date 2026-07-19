@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/features/disbursement/domain/models/disbursement_method_model.dart' as disburse;
-import 'package:sixam_mart_store/features/disbursement/domain/models/disbursement_report_model.dart' as report;
-import 'package:sixam_mart_store/common/widgets/custom_dropdown_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_store/features/disbursement/domain/services/disbursement_service_interface.dart';
-import 'package:sixam_mart_store/features/payment/controllers/payment_controller.dart';
-import 'package:sixam_mart_store/features/payment/domain/models/widthdrow_method_model.dart';
+import 'package:wekala_vendor/features/disbursement/domain/models/disbursement_method_model.dart'
+    as disburse;
+import 'package:wekala_vendor/features/disbursement/domain/models/disbursement_report_model.dart'
+    as report;
+import 'package:wekala_vendor/common/widgets/custom_dropdown_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_snackbar_widget.dart';
+import 'package:wekala_vendor/features/disbursement/domain/services/disbursement_service_interface.dart';
+import 'package:wekala_vendor/features/payment/controllers/payment_controller.dart';
+import 'package:wekala_vendor/features/payment/domain/models/widthdrow_method_model.dart';
 
 class DisbursementController extends GetxController implements GetxService {
   final DisbursementServiceInterface disbursementServiceInterface;
@@ -14,42 +16,44 @@ class DisbursementController extends GetxController implements GetxService {
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
-  
+
   bool _isDeleteLoading = false;
   bool get isDeleteLoading => _isDeleteLoading;
-  
+
   int? _selectedMethodIndex = 0;
   int? get selectedMethodIndex => _selectedMethodIndex;
-  
+
   List<DropdownItem<int>> _methodList = [];
   List<DropdownItem<int>> get methodList => _methodList;
-  
+
   List<TextEditingController> _textControllerList = [];
   List<TextEditingController> get textControllerList => _textControllerList;
-  
+
   List<MethodFields> _methodFields = [];
   List<MethodFields> get methodFields => _methodFields;
-  
+
   List<FocusNode> _focusList = [];
   List<FocusNode> get focusList => _focusList;
-  
+
   List<WidthDrawMethodModel>? _widthDrawMethods;
   List<WidthDrawMethodModel>? get widthDrawMethods => _widthDrawMethods;
-  
-  disburse.DisbursementMethodBody? _disbursementMethodBody;
-  disburse.DisbursementMethodBody? get disbursementMethodBody => _disbursementMethodBody;
-  
-  report.DisbursementReportModel? _disbursementReportModel;
-  report.DisbursementReportModel? get disbursementReportModel => _disbursementReportModel;
 
-  int? get index =>_index;
+  disburse.DisbursementMethodBody? _disbursementMethodBody;
+  disburse.DisbursementMethodBody? get disbursementMethodBody =>
+      _disbursementMethodBody;
+
+  report.DisbursementReportModel? _disbursementReportModel;
+  report.DisbursementReportModel? get disbursementReportModel =>
+      _disbursementReportModel;
+
+  int? get index => _index;
   int? _index = -1;
 
   Future<void> addWithdrawMethod(Map<String?, String> data) async {
     _isLoading = true;
     update();
-    bool isSuccess= await disbursementServiceInterface.addWithdraw(data);
-    if(isSuccess) {
+    bool isSuccess = await disbursementServiceInterface.addWithdraw(data);
+    if (isSuccess) {
       Get.back();
       getDisbursementMethodList();
       showCustomSnackBar('add_successfully'.tr, isError: false);
@@ -60,8 +64,9 @@ class DisbursementController extends GetxController implements GetxService {
 
   Future<bool> getDisbursementMethodList() async {
     bool success = false;
-    disburse.DisbursementMethodBody? disbursementMethodBody = await disbursementServiceInterface.getDisbursementMethodList();
-    if(disbursementMethodBody != null) {
+    disburse.DisbursementMethodBody? disbursementMethodBody =
+        await disbursementServiceInterface.getDisbursementMethodList();
+    if (disbursementMethodBody != null) {
       success = true;
       _disbursementMethodBody = disbursementMethodBody;
     }
@@ -74,7 +79,7 @@ class DisbursementController extends GetxController implements GetxService {
     _isLoading = true;
     update();
     bool isSuccess = await disbursementServiceInterface.makeDefaultMethod(data);
-    if(isSuccess) {
+    if (isSuccess) {
       _index = -1;
       getDisbursementMethodList();
       showCustomSnackBar('set_default_method_successful'.tr, isError: false);
@@ -87,7 +92,7 @@ class DisbursementController extends GetxController implements GetxService {
     _isDeleteLoading = true;
     update();
     bool isSuccess = await disbursementServiceInterface.deleteMethod(id);
-    if(isSuccess) {
+    if (isSuccess) {
       getDisbursementMethodList();
       Get.back();
       showCustomSnackBar('method_delete_successfully'.tr, isError: false);
@@ -97,8 +102,9 @@ class DisbursementController extends GetxController implements GetxService {
   }
 
   Future<void> getDisbursementReport(int offset) async {
-    report.DisbursementReportModel? disbursementReportModel = await disbursementServiceInterface.getDisbursementReport(offset);
-    if(disbursementReportModel != null) {
+    report.DisbursementReportModel? disbursementReportModel =
+        await disbursementServiceInterface.getDisbursementReport(offset);
+    if (disbursementReportModel != null) {
       _disbursementReportModel = disbursementReportModel;
     }
     update();
@@ -106,7 +112,7 @@ class DisbursementController extends GetxController implements GetxService {
 
   void setMethodId(int? id, {bool canUpdate = true}) {
     _selectedMethodIndex = id;
-    if(canUpdate){
+    if (canUpdate) {
       update();
     }
   }
@@ -117,34 +123,40 @@ class DisbursementController extends GetxController implements GetxService {
     _methodFields = [];
     _focusList = [];
 
-    if(Get.find<PaymentController>().widthDrawMethods == null) {
-      _widthDrawMethods = await Get.find<PaymentController>().getWithdrawMethodList();
+    if (Get.find<PaymentController>().widthDrawMethods == null) {
+      _widthDrawMethods = await Get.find<PaymentController>()
+          .getWithdrawMethodList();
     } else {
       _widthDrawMethods = Get.find<PaymentController>().widthDrawMethods;
     }
-    if(_widthDrawMethods != null && _widthDrawMethods!.isNotEmpty){
-      for(int i = 0; i < _widthDrawMethods!.length; i++){
-        _methodList.add(DropdownItem<int>(value: i, child: SizedBox(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text('${_widthDrawMethods![i].methodName}'),
+    if (_widthDrawMethods != null && _widthDrawMethods!.isNotEmpty) {
+      for (int i = 0; i < _widthDrawMethods!.length; i++) {
+        _methodList.add(
+          DropdownItem<int>(
+            value: i,
+            child: SizedBox(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text('${_widthDrawMethods![i].methodName}'),
+              ),
+            ),
           ),
-        )));
+        );
       }
-      if(initCall) {
+      if (initCall) {
         _selectedMethodIndex = 0;
       }
       _textControllerList = [];
       _methodFields = [];
-      for (var field in _widthDrawMethods![_selectedMethodIndex!].methodFields!) {
+      for (var field
+          in _widthDrawMethods![_selectedMethodIndex!].methodFields!) {
         _methodFields.add(field);
         _textControllerList.add(TextEditingController());
         _focusList.add(FocusNode());
       }
     }
-    if(isUpdate) {
+    if (isUpdate) {
       update();
     }
   }
-  
 }

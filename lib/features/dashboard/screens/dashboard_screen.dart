@@ -5,23 +5,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/features/auth/controllers/auth_controller.dart';
-import 'package:sixam_mart_store/features/dashboard/widgets/bottom_nav_item_widget.dart';
-import 'package:sixam_mart_store/features/dashboard/widgets/out_of_stock_warning_bottom_sheet.dart';
-import 'package:sixam_mart_store/features/disbursement/helper/disbursement_helper.dart';
-import 'package:sixam_mart_store/features/home/screens/home_screen.dart';
-import 'package:sixam_mart_store/features/menu/screens/menu_screen.dart';
-import 'package:sixam_mart_store/features/order/screens/order_history_screen.dart';
-import 'package:sixam_mart_store/features/payment/screens/wallet_screen.dart';
-import 'package:sixam_mart_store/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_store/features/rental_module/home/screens/taxi_home_screen.dart';
-import 'package:sixam_mart_store/features/rental_module/menu/screens/taxi_menu_screen.dart';
-import 'package:sixam_mart_store/features/rental_module/provider/screens/provider_screen.dart';
-import 'package:sixam_mart_store/features/rental_module/trips/screens/trip_history_screen.dart';
-import 'package:sixam_mart_store/features/store/screens/store_screen.dart';
-import 'package:sixam_mart_store/features/subscription/controllers/subscription_controller.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/images.dart';
+import 'package:wekala_vendor/features/auth/controllers/auth_controller.dart';
+import 'package:wekala_vendor/features/dashboard/widgets/bottom_nav_item_widget.dart';
+import 'package:wekala_vendor/features/dashboard/widgets/out_of_stock_warning_bottom_sheet.dart';
+import 'package:wekala_vendor/features/disbursement/helper/disbursement_helper.dart';
+import 'package:wekala_vendor/features/home/screens/home_screen.dart';
+import 'package:wekala_vendor/features/menu/screens/menu_screen.dart';
+import 'package:wekala_vendor/features/order/screens/order_history_screen.dart';
+import 'package:wekala_vendor/features/payment/screens/wallet_screen.dart';
+import 'package:wekala_vendor/features/profile/controllers/profile_controller.dart';
+import 'package:wekala_vendor/features/rental_module/home/screens/taxi_home_screen.dart';
+import 'package:wekala_vendor/features/rental_module/menu/screens/taxi_menu_screen.dart';
+import 'package:wekala_vendor/features/rental_module/provider/screens/provider_screen.dart';
+import 'package:wekala_vendor/features/rental_module/trips/screens/trip_history_screen.dart';
+import 'package:wekala_vendor/features/store/screens/store_screen.dart';
+import 'package:wekala_vendor/features/subscription/controllers/subscription_controller.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/images.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
@@ -48,9 +48,15 @@ class DashboardScreenState extends State<DashboardScreen> {
     _pageController = PageController(initialPage: widget.pageIndex);
 
     _screens = [
-      authController.getModuleType() == 'rental' ? const TaxiHomeScreen() : const HomeScreen(),
-      authController.getModuleType() == 'rental' ? const TripHistoryScreen() : const OrderHistoryScreen(),
-      authController.getModuleType() == 'rental' ? const ProviderScreen() : const StoreScreen(),
+      authController.getModuleType() == 'rental'
+          ? const TaxiHomeScreen()
+          : const HomeScreen(),
+      authController.getModuleType() == 'rental'
+          ? const TripHistoryScreen()
+          : const OrderHistoryScreen(),
+      authController.getModuleType() == 'rental'
+          ? const ProviderScreen()
+          : const StoreScreen(),
       const WalletScreen(),
       Container(),
     ];
@@ -61,23 +67,26 @@ class DashboardScreenState extends State<DashboardScreen> {
 
     showDisbursementWarningMessage();
 
-    if(Get.find<SubscriptionController>().isTrialEndModalShown){
+    if (Get.find<SubscriptionController>().isTrialEndModalShown) {
       Get.find<SubscriptionController>().trialEndBottomSheet();
     }
 
     outOfStockBottomSheet();
-
   }
 
-  Future<void> showDisbursementWarningMessage() async{
+  Future<void> showDisbursementWarningMessage() async {
     disbursementHelper.enableDisbursementWarningMessage(true);
   }
 
   Future<void> outOfStockBottomSheet() async {
     Future.delayed(const Duration(seconds: 1), () {
-      if(Get.find<ProfileController>().profileModel != null && Get.find<ProfileController>().profileModel!.outOfStockCount! > 0 && Get.find<ProfileController>().showLowStockWarning) {
+      if (Get.find<ProfileController>().profileModel != null &&
+          Get.find<ProfileController>().profileModel!.outOfStockCount! > 0 &&
+          Get.find<ProfileController>().showLowStockWarning) {
         showModalBottomSheet(
-          context: Get.context!, isScrollControlled: true, backgroundColor: Colors.transparent,
+          context: Get.context!,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
           builder: (con) => const OutOfStockWarningBottomSheet(),
         ).then((v) {
           Get.find<ProfileController>().hideLowStockWarning();
@@ -86,33 +95,35 @@ class DashboardScreenState extends State<DashboardScreen> {
     });
   }
 
-
-
   @override
   Widget build(BuildContext context) {
-
     bool keyboardVisible = MediaQuery.of(context).viewInsets.bottom != 0;
 
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, result) async{
-        if(_pageIndex != 0) {
+      onPopInvokedWithResult: (didPop, result) async {
+        if (_pageIndex != 0) {
           _setPage(0);
-        }else {
-          if(_canExit) {
+        } else {
+          if (_canExit) {
             if (GetPlatform.isAndroid) {
               SystemNavigator.pop();
             } else if (GetPlatform.isIOS) {
               exit(0);
             }
           }
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('back_press_again_to_exit'.tr, style: const TextStyle(color: Colors.white)),
-            behavior: SnackBarBehavior.floating,
-            backgroundColor: Colors.green,
-            duration: const Duration(seconds: 2),
-            margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          ));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'back_press_again_to_exit'.tr,
+                style: const TextStyle(color: Colors.white),
+              ),
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: Colors.green,
+              duration: const Duration(seconds: 2),
+              margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+            ),
+          );
           _canExit = true;
 
           Timer(const Duration(seconds: 2), () {
@@ -123,83 +134,146 @@ class DashboardScreenState extends State<DashboardScreen> {
       child: SafeArea(
         top: false,
         child: Scaffold(
+          floatingActionButton: !GetPlatform.isMobile || keyboardVisible
+              ? null
+              : GetBuilder<ProfileController>(
+                  builder: (profileController) {
+                    bool isDisabled =
+                        profileController.profileModel == null ||
+                        profileController.modulePermission == null;
+                    return Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Theme.of(context).cardColor,
+                          width: 5,
+                        ),
+                        shape: BoxShape.circle,
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 5,
+                            spreadRadius: 1,
+                          ),
+                        ],
+                      ),
+                      child: Opacity(
+                        opacity: isDisabled ? 0.5 : 1.0,
+                        child: FloatingActionButton(
+                          backgroundColor: isDisabled
+                              ? Theme.of(context).disabledColor
+                              : Theme.of(context).primaryColor,
+                          onPressed: isDisabled
+                              ? null
+                              : () {
+                                  _setPage(2);
+                                },
+                          child: Image.asset(
+                            Get.find<AuthController>().getModuleType() ==
+                                    'rental'
+                                ? Images.taxiHome
+                                : Images.restaurant,
+                            height: 20,
+                            width: 20,
+                            color: Theme.of(context).cardColor,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+          floatingActionButtonLocation: !GetPlatform.isMobile
+              ? null
+              : FloatingActionButtonLocation.centerDocked,
 
-          floatingActionButton: !GetPlatform.isMobile || keyboardVisible ? null : GetBuilder<ProfileController>(
-            builder: (profileController) {
-              bool isDisabled = profileController.profileModel == null || profileController.modulePermission == null;
-              return Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: Theme.of(context).cardColor, width: 5),
-                  shape: BoxShape.circle,
-                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+          bottomNavigationBar: !GetPlatform.isMobile
+              ? const SizedBox()
+              : GetBuilder<ProfileController>(
+                  builder: (profileController) {
+                    return Container(
+                      height: 65,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(Dimensions.radiusLarge),
+                        ),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 5,
+                            spreadRadius: 1,
+                          ),
+                        ],
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(
+                          Dimensions.paddingSizeExtraSmall,
+                        ),
+                        child: Row(
+                          children: [
+                            BottomNavItemWidget(
+                              title: 'home'.tr,
+                              selectedIcon: Images.homeSelect,
+                              unSelectedIcon: Images.homeUnselect,
+                              isSelected: _pageIndex == 0,
+                              onTap: () => _setPage(0),
+                            ),
+                            BottomNavItemWidget(
+                              title:
+                                  Get.find<AuthController>().getModuleType() ==
+                                      'rental'
+                                  ? 'trips'.tr
+                                  : 'orders'.tr,
+                              selectedIcon: Images.orderSelect,
+                              unSelectedIcon: Images.orderUnselect,
+                              isSelected: _pageIndex == 1,
+                              onTap:
+                                  (profileController.profileModel == null ||
+                                      profileController.modulePermission ==
+                                          null)
+                                  ? null
+                                  : () => _setPage(1),
+                            ),
+                            const Expanded(child: SizedBox()),
+                            BottomNavItemWidget(
+                              title: 'wallet'.tr,
+                              selectedIcon: Images.walletSelect,
+                              unSelectedIcon: Images.walletUnSelect,
+                              isSelected: _pageIndex == 3,
+                              onTap:
+                                  (profileController.profileModel == null ||
+                                      profileController.modulePermission ==
+                                          null)
+                                  ? null
+                                  : () => _setPage(3),
+                            ),
+                            BottomNavItemWidget(
+                              title: 'menu'.tr,
+                              selectedIcon: Images.menu,
+                              unSelectedIcon: Images.menu,
+                              isSelected: _pageIndex == 4,
+                              onTap:
+                                  (profileController.profileModel == null ||
+                                      profileController.modulePermission ==
+                                          null)
+                                  ? null
+                                  : () {
+                                      Get.bottomSheet(
+                                        Get.find<AuthController>()
+                                                    .getModuleType() ==
+                                                'rental'
+                                            ? const TaxiMenuScreen()
+                                            : const MenuScreen(),
+                                        backgroundColor: Colors.transparent,
+                                        isScrollControlled: true,
+                                      );
+                                    },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
                 ),
-                child: Opacity(
-                  opacity: isDisabled ? 0.5 : 1.0,
-                  child: FloatingActionButton(
-                    backgroundColor: isDisabled ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
-                    onPressed: isDisabled ? null : () {
-                      _setPage(2);
-                    },
-                    child: Image.asset(
-                      Get.find<AuthController>().getModuleType() == 'rental' ? Images.taxiHome : Images.restaurant,
-                      height: 20, width: 20,
-                      color: Theme.of(context).cardColor,
-                    ),
-                  ),
-                ),
-              );
-            }
-          ),
-          floatingActionButtonLocation: !GetPlatform.isMobile ? null : FloatingActionButtonLocation.centerDocked,
-
-          bottomNavigationBar: !GetPlatform.isMobile ? const SizedBox() : GetBuilder<ProfileController>(
-            builder: (profileController) {
-              return Container(
-                height: 65,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
-                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Row(children: [
-                    BottomNavItemWidget(
-                      title: 'home'.tr,
-                      selectedIcon: Images.homeSelect,
-                      unSelectedIcon: Images.homeUnselect,
-                      isSelected: _pageIndex == 0,
-                      onTap: () => _setPage(0),
-                    ),
-                    BottomNavItemWidget(
-                      title: Get.find<AuthController>().getModuleType() == 'rental' ? 'trips'.tr : 'orders'.tr,
-                      selectedIcon: Images.orderSelect,
-                      unSelectedIcon: Images.orderUnselect,
-                      isSelected: _pageIndex == 1,
-                      onTap: (profileController.profileModel == null || profileController.modulePermission == null) ? null : () => _setPage(1),
-                    ),
-                    const Expanded(child: SizedBox()),
-                    BottomNavItemWidget(
-                      title: 'wallet'.tr,
-                      selectedIcon: Images.walletSelect,
-                      unSelectedIcon: Images.walletUnSelect,
-                      isSelected: _pageIndex == 3,
-                      onTap: (profileController.profileModel == null || profileController.modulePermission == null) ? null : () => _setPage(3),
-                    ),
-                    BottomNavItemWidget(
-                      title: 'menu'.tr,
-                      selectedIcon: Images.menu,
-                      unSelectedIcon: Images.menu,
-                      isSelected: _pageIndex == 4,
-                      onTap: (profileController.profileModel == null || profileController.modulePermission == null) ? null : () {
-                        Get.bottomSheet(Get.find<AuthController>().getModuleType() == 'rental' ? const TaxiMenuScreen() : const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
-                      }
-                    ),
-                  ]),
-                ),
-              );
-            }
-          ),
           body: PageView.builder(
             controller: _pageController,
             itemCount: _screens.length,

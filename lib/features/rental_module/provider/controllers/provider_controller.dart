@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/features/rental_module/provider/domain/models/vehicle_list_model.dart';
-import 'package:sixam_mart_store/features/rental_module/provider/domain/services/provider_service_interface.dart';
+import 'package:wekala_vendor/features/rental_module/provider/domain/models/vehicle_list_model.dart';
+import 'package:wekala_vendor/features/rental_module/provider/domain/services/provider_service_interface.dart';
 
 class ProviderController extends GetxController implements GetxService {
   final ProviderServiceInterface providerServiceInterface;
@@ -14,8 +14,9 @@ class ProviderController extends GetxController implements GetxService {
 
   bool isLoading = false;
 
-  Future<void> getVehicleList({required String offset, String? search, bool willUpdate = true}) async {
-  }
-
-
+  Future<void> getVehicleList({
+    required String offset,
+    String? search,
+    bool willUpdate = true,
+  }) async {}
 }

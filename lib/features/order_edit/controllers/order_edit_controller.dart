@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_store/features/order/controllers/order_controller.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_details_model.dart';
-import 'package:sixam_mart_store/features/order_edit/domain/models/edit_order_body_model.dart';
-import 'package:sixam_mart_store/features/order_edit/domain/services/order_edit_service_interface.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/common/widgets/custom_snackbar_widget.dart';
+import 'package:wekala_vendor/features/order/controllers/order_controller.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_details_model.dart';
+import 'package:wekala_vendor/features/order_edit/domain/models/edit_order_body_model.dart';
+import 'package:wekala_vendor/features/order_edit/domain/services/order_edit_service_interface.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
 
 /// Manages the working copy of an order while it is being edited
 /// (add / remove / change quantity of items).
@@ -39,7 +39,9 @@ class OrderEditController extends GetxController implements GetxService {
 
   /// Replaces an existing item (variation / add-ons / quantity edited).
   void updateEditItem(int index, OrderDetailsModel item) {
-    if (_editOrderItemList != null && index >= 0 && index < _editOrderItemList!.length) {
+    if (_editOrderItemList != null &&
+        index >= 0 &&
+        index < _editOrderItemList!.length) {
       _editOrderItemList![index] = item;
       update();
     }
@@ -47,14 +49,18 @@ class OrderEditController extends GetxController implements GetxService {
 
   void increaseEditItemQuantity(int index) {
     if (_editOrderItemList != null && index < _editOrderItemList!.length) {
-      _editOrderItemList![index].quantity = (_editOrderItemList![index].quantity ?? 1) + 1;
+      _editOrderItemList![index].quantity =
+          (_editOrderItemList![index].quantity ?? 1) + 1;
       update();
     }
   }
 
   void decreaseEditItemQuantity(int index) {
-    if (_editOrderItemList != null && index < _editOrderItemList!.length && (_editOrderItemList![index].quantity ?? 1) > 1) {
-      _editOrderItemList![index].quantity = _editOrderItemList![index].quantity! - 1;
+    if (_editOrderItemList != null &&
+        index < _editOrderItemList!.length &&
+        (_editOrderItemList![index].quantity ?? 1) > 1) {
+      _editOrderItemList![index].quantity =
+          _editOrderItemList![index].quantity! - 1;
       update();
     }
   }
@@ -73,8 +79,13 @@ class OrderEditController extends GetxController implements GetxService {
     _isOrderEditLoading = true;
     update();
 
-    EditOrderBodyModel body = orderEditServiceInterface.buildEditBody(orderId, _editOrderItemList!);
-    ResponseModel responseModel = await orderEditServiceInterface.updateOrder(body.toJson());
+    EditOrderBodyModel body = orderEditServiceInterface.buildEditBody(
+      orderId,
+      _editOrderItemList!,
+    );
+    ResponseModel responseModel = await orderEditServiceInterface.updateOrder(
+      body.toJson(),
+    );
 
     if (responseModel.isSuccess) {
       OrderController orderController = Get.find<OrderController>();

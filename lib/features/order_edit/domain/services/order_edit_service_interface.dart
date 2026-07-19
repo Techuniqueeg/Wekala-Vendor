@@ -1,7 +1,7 @@
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_details_model.dart';
-import 'package:sixam_mart_store/features/order_edit/domain/models/edit_order_body_model.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_details_model.dart';
+import 'package:wekala_vendor/features/order_edit/domain/models/edit_order_body_model.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
 
 abstract class OrderEditServiceInterface {
   List<OrderDetailsModel> prepareEditList(List<OrderDetailsModel>? source);

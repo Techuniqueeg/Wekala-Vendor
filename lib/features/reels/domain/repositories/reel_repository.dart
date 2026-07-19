@@ -1,8 +1,8 @@
-import 'package:sixam_mart_store/api/api_client.dart';
-import 'package:sixam_mart_store/features/reels/domain/models/reel_model.dart';
-import 'package:sixam_mart_store/features/reels/domain/repositories/reel_repository_interface.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
-import 'package:sixam_mart_store/util/app_constants.dart';
+import 'package:wekala_vendor/api/api_client.dart';
+import 'package:wekala_vendor/features/reels/domain/models/reel_model.dart';
+import 'package:wekala_vendor/features/reels/domain/repositories/reel_repository_interface.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/util/app_constants.dart';
 import 'package:get/get.dart';
 
 class ReelRepository implements ReelRepositoryInterface {
@@ -35,8 +35,14 @@ class ReelRepository implements ReelRepositoryInterface {
   }
 
   @override
-  Future<ReelsModel?> getReelsList(String offset, String status, String sortBy, {String? search}) async {
-    String url = '${AppConstants.getReelsUri}?offset=$offset&limit=10&status=$status&sort_by=$sortBy';
+  Future<ReelsModel?> getReelsList(
+    String offset,
+    String status,
+    String sortBy, {
+    String? search,
+  }) async {
+    String url =
+        '${AppConstants.getReelsUri}?offset=$offset&limit=10&status=$status&sort_by=$sortBy';
     if (search != null && search.isNotEmpty) {
       url += '&search=$search';
     }
@@ -58,32 +64,51 @@ class ReelRepository implements ReelRepositoryInterface {
   }
 
   @override
-  Future<Response> storeReel(Map<String, String> body, List<MultipartBody> files) async {
-    return await apiClient.postMultipartData(AppConstants.addReelUri, body, files, handleError: false);
+  Future<Response> storeReel(
+    Map<String, String> body,
+    List<MultipartBody> files,
+  ) async {
+    return await apiClient.postMultipartData(
+      AppConstants.addReelUri,
+      body,
+      files,
+      handleError: false,
+    );
   }
 
   @override
-  Future<Response> updateReel(Map<String, String> body, List<MultipartBody> files) async {
-    return await apiClient.postMultipartData(AppConstants.updateReelUri, body, files);
+  Future<Response> updateReel(
+    Map<String, String> body,
+    List<MultipartBody> files,
+  ) async {
+    return await apiClient.postMultipartData(
+      AppConstants.updateReelUri,
+      body,
+      files,
+    );
   }
 
   @override
   Future<Response> deleteReel(int reelId) async {
     return await apiClient.postData(
-      '${AppConstants.deleteReelUri}?reel_id=$reelId', {'_method': 'DELETE'},
+      '${AppConstants.deleteReelUri}?reel_id=$reelId',
+      {'_method': 'DELETE'},
     );
   }
 
   @override
   Future<Response> changeReelStatus(int reelId, int status) async {
     return await apiClient.postData(
-      '${AppConstants.changeReelStatusUri}?reel_id=$reelId&status=$status', {'_method': 'PUT',},
+      '${AppConstants.changeReelStatusUri}?reel_id=$reelId&status=$status',
+      {'_method': 'PUT'},
     );
   }
 
   @override
   Future<ItemModel?> getReelAssignableItems() async {
-    Response response = await apiClient.getData('${AppConstants.itemListUri}?offset=1&limit=999999&type=all&search=');
+    Response response = await apiClient.getData(
+      '${AppConstants.itemListUri}?offset=1&limit=999999&type=all&search=',
+    );
     if (response.statusCode == 200) {
       return ItemModel.fromJson(response.body);
     }

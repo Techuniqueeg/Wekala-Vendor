@@ -1,8 +1,8 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/profile/domain/models/profile_model.dart';
-import 'package:sixam_mart_store/features/profile/domain/repositories/profile_repository_interface.dart';
-import 'package:sixam_mart_store/features/profile/domain/services/profile_service_interface.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/profile/domain/models/profile_model.dart';
+import 'package:wekala_vendor/features/profile/domain/repositories/profile_repository_interface.dart';
+import 'package:wekala_vendor/features/profile/domain/services/profile_service_interface.dart';
 
 class ProfileService implements ProfileServiceInterface {
   final ProfileRepositoryInterface profileRepositoryInterface;
@@ -14,8 +14,16 @@ class ProfileService implements ProfileServiceInterface {
   }
 
   @override
-  Future<bool> updateProfile(ProfileModel userInfoModel, XFile? data, String token) async {
-    return await profileRepositoryInterface.updateProfile(userInfoModel, data, token);
+  Future<bool> updateProfile(
+    ProfileModel userInfoModel,
+    XFile? data,
+    String token,
+  ) async {
+    return await profileRepositoryInterface.updateProfile(
+      userInfoModel,
+      data,
+      token,
+    );
   }
 
   @override
@@ -27,5 +35,4 @@ class ProfileService implements ProfileServiceInterface {
   void updateHeader(int? moduleID) {
     profileRepositoryInterface.updateHeader(moduleID);
   }
-
 }

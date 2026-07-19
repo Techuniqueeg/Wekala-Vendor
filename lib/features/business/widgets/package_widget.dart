@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class PackageWidget extends StatelessWidget {
   final String title;
@@ -10,21 +10,45 @@ class PackageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Padding(
-        padding: const EdgeInsets.only(left: 30),
-        child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
-          Icon(Icons.check_circle, size: 18, color: isSelect ? Theme.of(context).cardColor : Colors.green),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 30),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.check_circle,
+                size: 18,
+                color: isSelect ? Theme.of(context).cardColor : Colors.green,
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
-          Text(title.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: isSelect ? Theme.of(context).cardColor
-          : Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7))),
+              Text(
+                title.tr,
+                style: robotoRegular.copyWith(
+                  fontSize: Dimensions.fontSizeSmall,
+                  color: isSelect
+                      ? Theme.of(context).cardColor
+                      : Theme.of(
+                          context,
+                        ).textTheme.bodyLarge?.color?.withValues(alpha: 0.7),
+                ),
+              ),
+            ],
+          ),
+        ),
 
-        ]),
-      ),
-
-      Divider(indent: 20, endIndent: 50, color: isSelect ? Theme.of(context).cardColor.withValues(alpha: 0.2) : Theme.of(context).disabledColor.withValues(alpha: 0.3), thickness: 1),
-
-    ]);
+        Divider(
+          indent: 20,
+          endIndent: 50,
+          color: isSelect
+              ? Theme.of(context).cardColor.withValues(alpha: 0.2)
+              : Theme.of(context).disabledColor.withValues(alpha: 0.3),
+          thickness: 1,
+        ),
+      ],
+    );
   }
 }

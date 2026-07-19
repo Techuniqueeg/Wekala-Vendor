@@ -1,5 +1,5 @@
-import 'package:sixam_mart_store/features/language/domain/models/language_model.dart';
-import 'package:sixam_mart_store/util/images.dart';
+import 'package:wekala_vendor/features/language/domain/models/language_model.dart';
+import 'package:wekala_vendor/util/images.dart';
 
 class AppConstants {
   static const String appName = 'Wekala Restaurant App';

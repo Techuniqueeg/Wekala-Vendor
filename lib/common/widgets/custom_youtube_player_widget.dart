@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class CustomYoutubePlayerPage extends StatelessWidget {
@@ -8,7 +8,12 @@ class CustomYoutubePlayerPage extends StatelessWidget {
   final bool autoPlay;
   final String? title;
 
-  const CustomYoutubePlayerPage({super.key, required this.videoUrl, this.autoPlay = true, this.title});
+  const CustomYoutubePlayerPage({
+    super.key,
+    required this.videoUrl,
+    this.autoPlay = true,
+    this.title,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,12 +24,17 @@ class CustomYoutubePlayerPage extends StatelessWidget {
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        title: title != null && title!.trim().isNotEmpty ? Text(
-          title!,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: robotoMedium.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault,),
-        ) : null,
+        title: title != null && title!.trim().isNotEmpty
+            ? Text(
+                title!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: robotoMedium.copyWith(
+                  color: Colors.white,
+                  fontSize: Dimensions.fontSizeDefault,
+                ),
+              )
+            : null,
       ),
       body: SafeArea(
         child: Center(
@@ -52,10 +62,17 @@ class CustomYoutubePlayerWidget extends StatefulWidget {
   final BorderRadius? borderRadius;
   final Color? backgroundColor;
 
-  const CustomYoutubePlayerWidget({super.key, required this.videoUrl, this.autoPlay = true, this.borderRadius, this.backgroundColor});
+  const CustomYoutubePlayerWidget({
+    super.key,
+    required this.videoUrl,
+    this.autoPlay = true,
+    this.borderRadius,
+    this.backgroundColor,
+  });
 
   @override
-  State<CustomYoutubePlayerWidget> createState() => _CustomYoutubePlayerWidgetState();
+  State<CustomYoutubePlayerWidget> createState() =>
+      _CustomYoutubePlayerWidgetState();
 }
 
 class _CustomYoutubePlayerWidgetState extends State<CustomYoutubePlayerWidget> {
@@ -71,7 +88,8 @@ class _CustomYoutubePlayerWidgetState extends State<CustomYoutubePlayerWidget> {
   void didUpdateWidget(CustomYoutubePlayerWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    if(oldWidget.videoUrl != widget.videoUrl || oldWidget.autoPlay != widget.autoPlay) {
+    if (oldWidget.videoUrl != widget.videoUrl ||
+        oldWidget.autoPlay != widget.autoPlay) {
       _controller?.dispose();
       _setController(widget.videoUrl);
     }
@@ -82,7 +100,7 @@ class _CustomYoutubePlayerWidgetState extends State<CustomYoutubePlayerWidget> {
     if (videoId != null && videoId.isNotEmpty) {
       _controller = YoutubePlayerController(
         initialVideoId: videoId,
-        flags: YoutubePlayerFlags(autoPlay: widget.autoPlay, mute: false,),
+        flags: YoutubePlayerFlags(autoPlay: widget.autoPlay, mute: false),
       );
     } else {
       _controller = null;
@@ -99,7 +117,8 @@ class _CustomYoutubePlayerWidgetState extends State<CustomYoutubePlayerWidget> {
   Widget build(BuildContext context) {
     final YoutubePlayerController? controller = _controller;
     final ThemeData theme = Theme.of(context);
-    final BorderRadius borderRadius = widget.borderRadius ?? BorderRadius.circular(Dimensions.radiusSmall);
+    final BorderRadius borderRadius =
+        widget.borderRadius ?? BorderRadius.circular(Dimensions.radiusSmall);
 
     if (controller == null) {
       return _YoutubePlayerStatusView(
@@ -108,11 +127,18 @@ class _CustomYoutubePlayerWidgetState extends State<CustomYoutubePlayerWidget> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 36, color: theme.colorScheme.error,),
+            Icon(
+              Icons.error_outline_rounded,
+              size: 36,
+              color: theme.colorScheme.error,
+            ),
             const SizedBox(height: Dimensions.paddingSizeSmall),
             Text(
               'Unable to play video',
-              style: robotoMedium.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault,),
+              style: robotoMedium.copyWith(
+                color: Colors.white,
+                fontSize: Dimensions.fontSizeDefault,
+              ),
             ),
           ],
         ),
@@ -127,7 +153,10 @@ class _CustomYoutubePlayerWidgetState extends State<CustomYoutubePlayerWidget> {
           controller: controller,
           showVideoProgressIndicator: true,
           progressIndicatorColor: theme.primaryColor,
-          progressColors: ProgressBarColors(playedColor: theme.primaryColor, handleColor: theme.primaryColor,),
+          progressColors: ProgressBarColors(
+            playedColor: theme.primaryColor,
+            handleColor: theme.primaryColor,
+          ),
         ),
       ),
     );
@@ -150,7 +179,10 @@ class _YoutubePlayerStatusView extends StatelessWidget {
     return AspectRatio(
       aspectRatio: 16 / 9,
       child: Container(
-        decoration: BoxDecoration(color: backgroundColor, borderRadius: borderRadius,),
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: borderRadius,
+        ),
         child: Center(child: child),
       ),
     );

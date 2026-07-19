@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/helper/responsive_helper.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/helper/responsive_helper.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class PaginatedListWidget extends StatefulWidget {
   final ScrollController scrollController;
@@ -12,8 +12,13 @@ class PaginatedListWidget extends StatefulWidget {
   final Widget productView;
   final bool enabledPagination;
   const PaginatedListWidget({
-    super.key, required this.scrollController, required this.onPaginate, required this.totalSize,
-    required this.offset, required this.productView, this.enabledPagination = true,
+    super.key,
+    required this.scrollController,
+    required this.onPaginate,
+    required this.totalSize,
+    required this.offset,
+    required this.productView,
+    this.enabledPagination = true,
   });
 
   @override
@@ -33,9 +38,12 @@ class _PaginatedListWidgetState extends State<PaginatedListWidget> {
     _offsetList = [1];
 
     widget.scrollController.addListener(() {
-      if (widget.scrollController.position.pixels == widget.scrollController.position.maxScrollExtent
-          && widget.totalSize != null && !_isLoading && widget.enabledPagination) {
-        if(mounted && !ResponsiveHelper.isDesktop(context)) {
+      if (widget.scrollController.position.pixels ==
+              widget.scrollController.position.maxScrollExtent &&
+          widget.totalSize != null &&
+          !_isLoading &&
+          widget.enabledPagination) {
+        if (mounted && !ResponsiveHelper.isDesktop(context)) {
           _paginate();
         }
       }
@@ -44,8 +52,7 @@ class _PaginatedListWidgetState extends State<PaginatedListWidget> {
 
   void _paginate() async {
     int pageSize = (widget.totalSize! / 10).ceil();
-    if (_offset! < pageSize && !_offsetList.contains(_offset!+1)) {
-
+    if (_offset! < pageSize && !_offsetList.contains(_offset! + 1)) {
       setState(() {
         _offset = _offset! + 1;
         _offsetList.add(_offset);
@@ -55,9 +62,8 @@ class _PaginatedListWidgetState extends State<PaginatedListWidget> {
       setState(() {
         _isLoading = false;
       });
-
-    }else {
-      if(_isLoading) {
+    } else {
+      if (_isLoading) {
         setState(() {
           _isLoading = false;
         });
@@ -67,34 +73,63 @@ class _PaginatedListWidgetState extends State<PaginatedListWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if(widget.offset != null) {
+    if (widget.offset != null) {
       _offset = widget.offset;
       _offsetList = [];
-      for(int index=1; index<=widget.offset!; index++) {
+      for (int index = 1; index <= widget.offset!; index++) {
         _offsetList.add(index);
       }
     }
 
-    return Column(children: [
+    return Column(
+      children: [
+        widget.productView,
 
-      widget.productView,
-
-      (ResponsiveHelper.isDesktop(context) && (widget.totalSize == null || _offset! >= (widget.totalSize! / 10).ceil() || _offsetList.contains(_offset!+1))) ? const SizedBox() : Center(child: Padding(
-        padding: (_isLoading || ResponsiveHelper.isDesktop(context)) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : EdgeInsets.zero,
-        child: _isLoading ? const CircularProgressIndicator() : (ResponsiveHelper.isDesktop(context) && widget.totalSize != null) ? InkWell(
-          onTap: _paginate,
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
-            margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(top: Dimensions.paddingSizeSmall) : null,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              color: Theme.of(context).primaryColor,
-            ),
-            child: Text('view_more'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white)),
-          ),
-        ) : const SizedBox(),
-      )),
-
-    ]);
+        (ResponsiveHelper.isDesktop(context) &&
+                (widget.totalSize == null ||
+                    _offset! >= (widget.totalSize! / 10).ceil() ||
+                    _offsetList.contains(_offset! + 1)))
+            ? const SizedBox()
+            : Center(
+                child: Padding(
+                  padding: (_isLoading || ResponsiveHelper.isDesktop(context))
+                      ? const EdgeInsets.all(Dimensions.paddingSizeSmall)
+                      : EdgeInsets.zero,
+                  child: _isLoading
+                      ? const CircularProgressIndicator()
+                      : (ResponsiveHelper.isDesktop(context) &&
+                            widget.totalSize != null)
+                      ? InkWell(
+                          onTap: _paginate,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: Dimensions.paddingSizeSmall,
+                              horizontal: Dimensions.paddingSizeLarge,
+                            ),
+                            margin: ResponsiveHelper.isDesktop(context)
+                                ? const EdgeInsets.only(
+                                    top: Dimensions.paddingSizeSmall,
+                                  )
+                                : null,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                Dimensions.radiusSmall,
+                              ),
+                              color: Theme.of(context).primaryColor,
+                            ),
+                            child: Text(
+                              'view_more'.tr,
+                              style: robotoMedium.copyWith(
+                                fontSize: Dimensions.fontSizeLarge,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        )
+                      : const SizedBox(),
+                ),
+              ),
+      ],
+    );
   }
 }

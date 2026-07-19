@@ -1,10 +1,10 @@
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_details_model.dart';
-import 'package:sixam_mart_store/features/order_edit/domain/models/edit_order_body_model.dart';
-import 'package:sixam_mart_store/features/order_edit/domain/repositories/order_edit_repository_interface.dart';
-import 'package:sixam_mart_store/features/order_edit/domain/services/order_edit_service_interface.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
-import 'package:sixam_mart_store/helper/price_converter_helper.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_details_model.dart';
+import 'package:wekala_vendor/features/order_edit/domain/models/edit_order_body_model.dart';
+import 'package:wekala_vendor/features/order_edit/domain/repositories/order_edit_repository_interface.dart';
+import 'package:wekala_vendor/features/order_edit/domain/services/order_edit_service_interface.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/helper/price_converter_helper.dart';
 
 class OrderEditService implements OrderEditServiceInterface {
   final OrderEditRepositoryInterface orderEditRepositoryInterface;
@@ -20,26 +20,32 @@ class OrderEditService implements OrderEditServiceInterface {
     List<OrderDetailsModel> list = [];
     if (source != null) {
       for (OrderDetailsModel item in source) {
-        list.add(OrderDetailsModel(
-          id: item.id,
-          itemId: item.itemId,
-          orderId: item.orderId,
-          price: item.price,
-          itemDetails: item.itemDetails,
-          variation: item.variation != null ? List<Variation>.from(item.variation!) : null,
-          foodVariation: item.foodVariation != null ? List<FoodVariation>.from(item.foodVariation!) : null,
-          addOns: item.addOns != null ? List<AddOn>.from(item.addOns!) : null,
-          discountOnItem: item.discountOnItem,
-          discountType: item.discountType,
-          quantity: item.quantity,
-          taxAmount: item.taxAmount,
-          variant: item.variant,
-          createdAt: item.createdAt,
-          updatedAt: item.updatedAt,
-          itemCampaignId: item.itemCampaignId,
-          totalAddOnPrice: item.totalAddOnPrice,
-          isEditable: true,
-        ));
+        list.add(
+          OrderDetailsModel(
+            id: item.id,
+            itemId: item.itemId,
+            orderId: item.orderId,
+            price: item.price,
+            itemDetails: item.itemDetails,
+            variation: item.variation != null
+                ? List<Variation>.from(item.variation!)
+                : null,
+            foodVariation: item.foodVariation != null
+                ? List<FoodVariation>.from(item.foodVariation!)
+                : null,
+            addOns: item.addOns != null ? List<AddOn>.from(item.addOns!) : null,
+            discountOnItem: item.discountOnItem,
+            discountType: item.discountType,
+            quantity: item.quantity,
+            taxAmount: item.taxAmount,
+            variant: item.variant,
+            createdAt: item.createdAt,
+            updatedAt: item.updatedAt,
+            itemCampaignId: item.itemCampaignId,
+            totalAddOnPrice: item.totalAddOnPrice,
+            isEditable: true,
+          ),
+        );
       }
     }
     return list;
@@ -49,13 +55,31 @@ class OrderEditService implements OrderEditServiceInterface {
   @override
   OrderDetailsModel buildDirectItem(Item item) {
     double price = item.price ?? 0;
-    double? discount = (item.storeDiscount == 0 || item.storeDiscount == null) ? item.discount : item.storeDiscount;
-    String? discountType = (item.storeDiscount == 0 || item.storeDiscount == null) ? item.discountType : 'percent';
-    double discounted = PriceConverterHelper.convertWithDiscount(price, discount, discountType) ?? price;
+    double? discount = (item.storeDiscount == 0 || item.storeDiscount == null)
+        ? item.discount
+        : item.storeDiscount;
+    String? discountType =
+        (item.storeDiscount == 0 || item.storeDiscount == null)
+        ? item.discountType
+        : 'percent';
+    double discounted =
+        PriceConverterHelper.convertWithDiscount(
+          price,
+          discount,
+          discountType,
+        ) ??
+        price;
 
     return OrderDetailsModel(
-      itemId: item.id, price: discounted, quantity: 1, itemDetails: item,
-      variation: [], foodVariation: [], addOns: [], totalAddOnPrice: 0, isEditable: true,
+      itemId: item.id,
+      price: discounted,
+      quantity: 1,
+      itemDetails: item,
+      variation: [],
+      foodVariation: [],
+      addOns: [],
+      totalAddOnPrice: 0,
+      isEditable: true,
     );
   }
 
@@ -78,7 +102,9 @@ class OrderEditService implements OrderEditServiceInterface {
       for (FoodVariation foodVariation in item.foodVariation!) {
         variation.add({
           'name': foodVariation.name,
-          'values': (foodVariation.variationValues ?? []).map((value) => {'label': value.level}).toList(),
+          'values': (foodVariation.variationValues ?? [])
+              .map((value) => {'label': value.level})
+              .toList(),
         });
       }
     } else if (item.variation != null && item.variation!.isNotEmpty) {
@@ -109,8 +135,14 @@ class OrderEditService implements OrderEditServiceInterface {
     }
 
     return EditOrderCart(
-      orderDetailsId: item.id, itemId: item.itemId, itemType: 'item', quantity: item.quantity,
-      variation: variation, variant: variant, addOnIds: addOnIds, addOnQtys: addOnQtys,
+      orderDetailsId: item.id,
+      itemId: item.itemId,
+      itemType: 'item',
+      quantity: item.quantity,
+      variation: variation,
+      variant: variant,
+      addOnIds: addOnIds,
+      addOnQtys: addOnQtys,
     );
   }
 

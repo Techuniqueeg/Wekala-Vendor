@@ -1,5 +1,5 @@
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
-import 'package:sixam_mart_store/helper/type_converter.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/helper/type_converter.dart';
 
 class OrderDetailsModel {
   int? id;
@@ -47,23 +47,27 @@ class OrderDetailsModel {
     itemId = json['item_id'];
     orderId = json['order_id'];
     price = json['price'] != null ? json['price']?.toDouble() : 0.0;
-    itemDetails = json['item_details'] != null ? Item.fromJson(json['item_details']) : null;
+    itemDetails = json['item_details'] != null
+        ? Item.fromJson(json['item_details'])
+        : null;
     variation = [];
     foodVariation = [];
-    if  ( json [ 'variation' ]  !=   null   &&  json [ 'variation' ]  is   List    &&   ( json [ 'variation' ]  as   List ). isNotEmpty ) {
-      final   List   variationList   =   json [ 'variation' ]  as   List ;
-      final   firstVariation   =   variationList [ 0 ];
-      if  ( firstVariation   !=   null   &&     firstVariation [ 'values' ]  !=   null ) {
-        for  ( var   v   in   variationList ) {
-          if  ( v   !=   null )  foodVariation  ! . add ( FoodVariation . fromJson ( v ));
+    if (json['variation'] != null &&
+        json['variation'] is List &&
+        (json['variation'] as List).isNotEmpty) {
+      final List variationList = json['variation'] as List;
+      final firstVariation = variationList[0];
+      if (firstVariation != null && firstVariation['values'] != null) {
+        for (var v in variationList) {
+          if (v != null) foodVariation!.add(FoodVariation.fromJson(v));
         }
-      }  else  {
-        for  ( var   v   in   variationList ) {
-          if  ( v   !=   null )  variation  ! . add ( Variation . fromJson ( v ));
+      } else {
+        for (var v in variationList) {
+          if (v != null) variation!.add(Variation.fromJson(v));
         }
       }
     }
-    print("---------order model> ${json [ 'variation' ]}");
+    print("---------order model> ${json['variation']}");
     print("---------order model> $variation");
     // if (json['variation'] != null && json['variation'].isNotEmpty) {
     //   if(json['variation'][0]['values'] != null) {
@@ -105,7 +109,7 @@ class OrderDetailsModel {
     }
     if (variation != null) {
       data['variation'] = variation!.map((v) => v.toJson()).toList();
-    }else if(foodVariation != null) {
+    } else if (foodVariation != null) {
       data['variation'] = foodVariation!.map((v) => v.toJson()).toList();
     }
     if (addOns != null) {

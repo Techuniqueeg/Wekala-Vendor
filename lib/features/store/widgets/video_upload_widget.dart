@@ -3,21 +3,25 @@ import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/common/widgets/custom_video_player_widget.dart';
-import 'package:sixam_mart_store/features/ai/widgets/animated_border_container.dart';
-import 'package:sixam_mart_store/features/store/controllers/store_controller.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
-import 'package:sixam_mart_store/helper/functions.dart';
-import 'package:sixam_mart_store/helper/validate_check.dart';
-import 'package:sixam_mart_store/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/custom_video_player_widget.dart';
+import 'package:wekala_vendor/features/ai/widgets/animated_border_container.dart';
+import 'package:wekala_vendor/features/store/controllers/store_controller.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/helper/functions.dart';
+import 'package:wekala_vendor/helper/validate_check.dart';
+import 'package:wekala_vendor/features/splash/controllers/splash_controller.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 import 'package:video_player/video_player.dart';
 
 class ProductVideoWidget extends StatefulWidget {
   final StoreController storeController;
   final Item? item;
-  const ProductVideoWidget({super.key, required this.storeController, this.item});
+  const ProductVideoWidget({
+    super.key,
+    required this.storeController,
+    this.item,
+  });
 
   @override
   State<ProductVideoWidget> createState() => _ProductVideoWidgetState();
@@ -57,7 +61,13 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
       }
 
       widget.storeController.setToggleVideo(_isUploadMode);
-      widget.storeController.setVideoLink(_isUploadMode ? null : (_linkController.text.trim().isNotEmpty ? _linkController.text.trim() : null));
+      widget.storeController.setVideoLink(
+        _isUploadMode
+            ? null
+            : (_linkController.text.trim().isNotEmpty
+                  ? _linkController.text.trim()
+                  : null),
+      );
     });
 
     _syncVideoPreview();
@@ -78,30 +88,37 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
       return;
     }
 
-    final String previewKey = videoPath != null ? 'file:$videoPath' : 'network:$remoteVideoUrl';
+    final String previewKey = videoPath != null
+        ? 'file:$videoPath'
+        : 'network:$remoteVideoUrl';
     if (previewKey == _previewVideoPath && _previewController != null) {
       return;
     }
 
     _disposeVideoPreview();
 
-    final VideoPlayerController controller = videoPath != null ? VideoPlayerController.file(File(videoPath)) : VideoPlayerController.networkUrl(Uri.parse(remoteVideoUrl!));
+    final VideoPlayerController controller = videoPath != null
+        ? VideoPlayerController.file(File(videoPath))
+        : VideoPlayerController.networkUrl(Uri.parse(remoteVideoUrl!));
     _previewController = controller;
     _previewVideoPath = previewKey;
-    _previewInitialization = controller.initialize().then((_) async {
-      await controller.setLooping(false);
-      await controller.setVolume(0);
-      await controller.pause();
-      await controller.seekTo(Duration.zero);
+    _previewInitialization = controller
+        .initialize()
+        .then((_) async {
+          await controller.setLooping(false);
+          await controller.setVolume(0);
+          await controller.pause();
+          await controller.seekTo(Duration.zero);
 
-      if (mounted && identical(_previewController, controller)) {
-        setState(() {});
-      }
-    }).catchError((_) {
-      if (mounted && identical(_previewController, controller)) {
-        setState(() {});
-      }
-    });
+          if (mounted && identical(_previewController, controller)) {
+            setState(() {});
+          }
+        })
+        .catchError((_) {
+          if (mounted && identical(_previewController, controller)) {
+            setState(() {});
+          }
+        });
   }
 
   void _disposeVideoPreview() {
@@ -125,11 +142,15 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
     }
 
     final bool isNetwork = videoPath == null;
-    Get.to(() => CustomVideoPlayerPage(
-      filePath: isNetwork ? remoteVideoUrl! : videoPath,
-      isNetwork: isNetwork,
-      title: isNetwork ? (remoteVideoUrl ?? storeController.rawVideo?.name) : storeController.rawVideo?.name,
-    ));
+    Get.to(
+      () => CustomVideoPlayerPage(
+        filePath: isNetwork ? remoteVideoUrl! : videoPath,
+        isNetwork: isNetwork,
+        title: isNetwork
+            ? (remoteVideoUrl ?? storeController.rawVideo?.name)
+            : storeController.rawVideo?.name,
+      ),
+    );
   }
 
   String? _savedVideoFullUrl() {
@@ -154,7 +175,6 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
 
   @override
   Widget build(BuildContext context) {
-
     return AnimatedBorderContainer(
       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       isLoading: false,
@@ -162,9 +182,12 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-
           _buildHeader(widget.storeController),
-          const SizedBox(height: Dimensions.paddingSizeDefault + Dimensions.paddingSizeExtraSmall),
+          const SizedBox(
+            height:
+                Dimensions.paddingSizeDefault +
+                Dimensions.paddingSizeExtraSmall,
+          ),
 
           _buildToggleRow(widget.storeController),
           const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -180,8 +203,16 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
 
   Widget _buildHeader(StoreController storeController) {
     final theme = Theme.of(context);
-    final String videoLimit = _formatLimit(Get.find<SplashController>().configModel!.validationConfig!.productVideoMaxFileSize);
-    final bool hasVideoError = _isUploadMode && storeController.rawVideo != null && !storeController.isVideoValid;
+    final String videoLimit = _formatLimit(
+      Get.find<SplashController>()
+          .configModel!
+          .validationConfig!
+          .productVideoMaxFileSize,
+    );
+    final bool hasVideoError =
+        _isUploadMode &&
+        storeController.rawVideo != null &&
+        !storeController.isVideoValid;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,7 +279,9 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
   Widget _buildToggleRow(StoreController storeController) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.2)),
+        border: Border.all(
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+        ),
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
       ),
       child: Row(
@@ -282,7 +315,13 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
     });
 
     widget.storeController.setToggleVideo(isUploadMode);
-    widget.storeController.setVideoLink(isUploadMode ? null : (_linkController.text.trim().isNotEmpty ? _linkController.text.trim() : null));
+    widget.storeController.setVideoLink(
+      isUploadMode
+          ? null
+          : (_linkController.text.trim().isNotEmpty
+                ? _linkController.text.trim()
+                : null),
+    );
     _syncVideoPreview();
   }
 
@@ -297,7 +336,10 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
 
     final String? remoteVideoUrl = _savedVideoFullUrl();
     if (remoteVideoUrl != null) {
-      return _buildUploadedPreview(storeController, remoteVideoUrl: remoteVideoUrl);
+      return _buildUploadedPreview(
+        storeController,
+        remoteVideoUrl: remoteVideoUrl,
+      );
     }
 
     return _buildDropZone(storeController);
@@ -311,7 +353,7 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
       key: const ValueKey('dropzone'),
       children: [
         GestureDetector(
-          onTap:()=> storeController.pickVideo(),
+          onTap: () => storeController.pickVideo(),
           child: Container(
             width: 140,
             height: 140,
@@ -376,7 +418,8 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
             children: [
               const TextSpan(text: 'MP4 Size : Max '),
               TextSpan(
-                text: '${_formatLimit(Get.find<SplashController>().configModel!.validationConfig!.productVideoMaxFileSize)} MB',
+                text:
+                    '${_formatLimit(Get.find<SplashController>().configModel!.validationConfig!.productVideoMaxFileSize)} MB',
                 style: robotoBold.copyWith(
                   fontSize: Dimensions.fontSizeSmall,
                   color: theme.textTheme.bodyMedium?.color,
@@ -390,11 +433,20 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
     );
   }
 
-  Widget _buildUploadedPreview(StoreController storeController, {String? remoteVideoUrl}) {
+  Widget _buildUploadedPreview(
+    StoreController storeController, {
+    String? remoteVideoUrl,
+  }) {
     final theme = Theme.of(context);
     final bool isNetwork = storeController.rawVideo == null;
-    final String displayLabel = storeController.rawVideo?.name ?? 'Saved video preview';
-    final String? savedVideoSize = widget.item?.videoSize != null ? Functions.getSizeWithUnit(num.tryParse(widget.item?.videoSize?.toString() ?? '')?.toInt() ?? 0) : null;
+    final String displayLabel =
+        storeController.rawVideo?.name ?? 'Saved video preview';
+    final String? savedVideoSize = widget.item?.videoSize != null
+        ? Functions.getSizeWithUnit(
+            num.tryParse(widget.item?.videoSize?.toString() ?? '')?.toInt() ??
+                0,
+          )
+        : null;
 
     return Column(
       key: ValueKey(isNetwork ? 'network-preview-$displayLabel' : 'preview'),
@@ -410,9 +462,12 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault-2),
+                  borderRadius: BorderRadius.circular(
+                    Dimensions.radiusDefault - 2,
+                  ),
                   child: SizedBox(
-                    width: 140, height: 140,
+                    width: 140,
+                    height: 140,
                     child: FutureBuilder<void>(
                       future: _previewInitialization,
                       builder: (context, snapshot) {
@@ -420,13 +475,24 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
                           fit: StackFit.expand,
                           alignment: Alignment.center,
                           children: [
-                            _buildVideoThumbnail(theme, snapshot.connectionState),
+                            _buildVideoThumbnail(
+                              theme,
+                              snapshot.connectionState,
+                            ),
                             Center(
                               child: Container(
                                 width: 38,
                                 height: 38,
-                                decoration: BoxDecoration(color: theme.cardColor.withValues(alpha: 0.88), shape: BoxShape.circle,),
-                                child: Icon(Icons.play_arrow_rounded, size: 24, color: theme.textTheme.bodyMedium?.color,
+                                decoration: BoxDecoration(
+                                  color: theme.cardColor.withValues(
+                                    alpha: 0.88,
+                                  ),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.play_arrow_rounded,
+                                  size: 24,
+                                  color: theme.textTheme.bodyMedium?.color,
                                 ),
                               ),
                             ),
@@ -438,9 +504,11 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
                 ),
               ),
             ),
-            Positioned( top: -8, right: -8,
+            Positioned(
+              top: -8,
+              right: -8,
               child: GestureDetector(
-                onTap: (){
+                onTap: () {
                   if (storeController.rawVideo == null) {
                     setState(() {
                       _showSavedVideoPreview = false;
@@ -449,8 +517,12 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
                     storeController.removeVideo();
                     _syncVideoPreview();
                   } else {
-                    final bool hasSavedVideo = widget.item?.videoFullUrl?.trim().isNotEmpty == true;
-                    storeController.setRemoveSavedVideo(hasSavedVideo && !_showSavedVideoPreview, notify: false);
+                    final bool hasSavedVideo =
+                        widget.item?.videoFullUrl?.trim().isNotEmpty == true;
+                    storeController.setRemoveSavedVideo(
+                      hasSavedVideo && !_showSavedVideoPreview,
+                      notify: false,
+                    );
                     storeController.removeVideo();
                   }
                 },
@@ -471,33 +543,57 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
 
         Text(
           displayLabel,
-          style: robotoSemiBold.copyWith(fontSize: Dimensions.fontSizeSmall + 1, color: theme.textTheme.bodyLarge?.color,),
-          maxLines: 2, overflow: TextOverflow.ellipsis,
+          style: robotoSemiBold.copyWith(
+            fontSize: Dimensions.fontSizeSmall + 1,
+            color: theme.textTheme.bodyLarge?.color,
+          ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 2),
 
-        storeController.rawVideo != null ? FutureBuilder(future: Functions.fileSize(storeController.rawVideo), builder: (context, snapshot){
-          return Text(
-            snapshot.data ?? "Preparing",
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: storeController.isVideoValid ? theme.disabledColor : theme.colorScheme.error,
-            ),
-          );
-        }) : savedVideoSize != null ? Text(
-          'Saved video size: $savedVideoSize',
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: theme.disabledColor,),
-        ) : const SizedBox(),
+        storeController.rawVideo != null
+            ? FutureBuilder(
+                future: Functions.fileSize(storeController.rawVideo),
+                builder: (context, snapshot) {
+                  return Text(
+                    snapshot.data ?? "Preparing",
+                    style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeSmall,
+                      color: storeController.isVideoValid
+                          ? theme.disabledColor
+                          : theme.colorScheme.error,
+                    ),
+                  );
+                },
+              )
+            : savedVideoSize != null
+            ? Text(
+                'Saved video size: $savedVideoSize',
+                style: robotoRegular.copyWith(
+                  fontSize: Dimensions.fontSizeSmall,
+                  color: theme.disabledColor,
+                ),
+              )
+            : const SizedBox(),
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
         Text(
           'Tap preview to play',
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: theme.primaryColor,),
+          style: robotoRegular.copyWith(
+            fontSize: Dimensions.fontSizeSmall,
+            color: theme.primaryColor,
+          ),
         ),
         const SizedBox(height: Dimensions.paddingSizeExtraSmall - 1),
       ],
     );
   }
 
-  Widget _buildVideoThumbnail(ThemeData theme, ConnectionState connectionState) {
+  Widget _buildVideoThumbnail(
+    ThemeData theme,
+    ConnectionState connectionState,
+  ) {
     if (_previewController != null && _previewController!.value.isInitialized) {
       final Size videoSize = _previewController!.value.size;
 
@@ -551,37 +647,56 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            Text(
-              'Provide Video Link',
-              style: robotoSemiBold.copyWith(fontSize: Dimensions.fontSizeSmall + 1, color: theme.textTheme.bodyMedium?.color,),
-            ),
-          ]),
+          Row(
+            children: [
+              Text(
+                'Provide Video Link',
+                style: robotoSemiBold.copyWith(
+                  fontSize: Dimensions.fontSizeSmall + 1,
+                  color: theme.textTheme.bodyMedium?.color,
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
           TextFormField(
             controller: _linkController,
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: theme.textTheme.bodyMedium?.color),
+            style: robotoRegular.copyWith(
+              fontSize: Dimensions.fontSizeSmall,
+              color: theme.textTheme.bodyMedium?.color,
+            ),
             keyboardType: TextInputType.url,
             textInputAction: TextInputAction.done,
             autovalidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) => ValidateCheck.validateUrl(value, isRequired: false),
-            onChanged: (value){
+            validator: (value) =>
+                ValidateCheck.validateUrl(value, isRequired: false),
+            onChanged: (value) {
               storeController.setVideoLink(value);
             },
             decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall,),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: Dimensions.paddingSizeSmall,
+                vertical: Dimensions.paddingSizeExtraSmall,
+              ),
               hintText: 'https://example.com/video',
-              hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: theme.disabledColor,),
+              hintStyle: robotoRegular.copyWith(
+                fontSize: Dimensions.fontSizeSmall,
+                color: theme.disabledColor,
+              ),
               filled: true,
               fillColor: theme.cardColor,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
-                borderSide: BorderSide(color: theme.disabledColor.withValues(alpha: 0.2)),
+                borderSide: BorderSide(
+                  color: theme.disabledColor.withValues(alpha: 0.2),
+                ),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
-                borderSide: BorderSide(color: theme.disabledColor.withValues(alpha: 0.2)),
+                borderSide: BorderSide(
+                  color: theme.disabledColor.withValues(alpha: 0.2),
+                ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
@@ -591,8 +706,12 @@ class _ProductVideoWidgetState extends State<ProductVideoWidget> {
           ),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-          Text('Paste the video URL only. It will be saved with the product.',
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: theme.disabledColor,),
+          Text(
+            'Paste the video URL only. It will be saved with the product.',
+            style: robotoRegular.copyWith(
+              fontSize: Dimensions.fontSizeSmall,
+              color: theme.disabledColor,
+            ),
           ),
         ],
       ),
@@ -607,7 +726,11 @@ class _RadioOption extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const _RadioOption({required this.label, required this.selected, required this.onTap,});
+  const _RadioOption({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -628,27 +751,33 @@ class _RadioOption extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: selected ? theme.primaryColor : theme.disabledColor.withValues(alpha: 0.45),
+                  color: selected
+                      ? theme.primaryColor
+                      : theme.disabledColor.withValues(alpha: 0.45),
                   width: selected ? 2 : 1.5,
                 ),
               ),
-              child: selected ? Center(
-                child: Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: theme.primaryColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ) : null,
+              child: selected
+                  ? Center(
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: theme.primaryColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    )
+                  : null,
             ),
             const SizedBox(width: 8),
             Text(
               label,
               style: (selected ? robotoSemiBold : robotoRegular).copyWith(
                 fontSize: Dimensions.fontSizeSmall + 1,
-                color: selected ? theme.textTheme.bodyLarge?.color : theme.disabledColor.withValues(alpha: 0.9),
+                color: selected
+                    ? theme.textTheme.bodyLarge?.color
+                    : theme.disabledColor.withValues(alpha: 0.9),
               ),
             ),
           ],

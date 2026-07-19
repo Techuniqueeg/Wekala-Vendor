@@ -1,5 +1,5 @@
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
-import 'package:sixam_mart_store/helper/type_converter.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/helper/type_converter.dart';
 
 class ProfileModel {
   int? id;
@@ -105,7 +105,7 @@ class ProfileModel {
     todaysOrderCount = json['todays_order_count'];
     thisWeekOrderCount = json['this_week_order_count'];
     thisMonthOrderCount = json['this_month_order_count'];
-    memberSinceDays = int.tryParse(json['member_since_days'].toString())??0;
+    memberSinceDays = int.tryParse(json['member_since_days'].toString()) ?? 0;
     cashInHands = json['cash_in_hands']?.toDouble();
     balance = json['balance']?.toDouble();
     totalEarning = json['total_earning']?.toDouble();
@@ -144,7 +144,9 @@ class ProfileModel {
     if (json['subscription'] != null) {
       subscription = Subscription.fromJson(json['subscription']);
     }
-    subscriptionOtherData = json['subscription_other_data'] != null ? SubscriptionOtherData.fromJson(json['subscription_other_data']) : null;
+    subscriptionOtherData = json['subscription_other_data'] != null
+        ? SubscriptionOtherData.fromJson(json['subscription_other_data'])
+        : null;
     subscriptionTransactions = json['subscription_transactions'] ?? false;
     outOfStockCount = json['out_of_stock_count'];
   }
@@ -346,15 +348,21 @@ class Store {
     gstCode = json['gst_code'];
     selfDeliverySystem = json['self_delivery_system'];
     posSystem = json['pos_system'];
-    minimumShippingCharge = json['minimum_shipping_charge'] != null ? json['minimum_shipping_charge']?.toDouble() : 0.0;
+    minimumShippingCharge = json['minimum_shipping_charge'] != null
+        ? json['minimum_shipping_charge']?.toDouble()
+        : 0.0;
     maximumShippingCharge = json['maximum_shipping_charge']?.toDouble();
-    perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge']?.toDouble() : 0.0;
+    perKmShippingCharge = json['per_km_shipping_charge'] != null
+        ? json['per_km_shipping_charge']?.toDouble()
+        : 0.0;
     deliveryTime = json['delivery_time'];
     veg = json['veg'];
     nonVeg = json['non_veg'];
     orderPlaceToScheduleInterval = json['order_place_to_schedule_interval'];
     module = json['module'] != null ? Module.fromJson(json['module']) : null;
-    discount = json['discount'] != null ? Discount.fromJson(json['discount']) : null;
+    discount = json['discount'] != null
+        ? Discount.fromJson(json['discount'])
+        : null;
     if (json['schedules'] != null) {
       schedules = <Schedules>[];
       json['schedules'].forEach((v) {
@@ -373,10 +381,18 @@ class Store {
     extraPackagingStatus = json['extra_packaging_status'] ?? false;
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     isHalalActive = json['halal_tag_status'] ?? false;
-    showLowStockCount = (json['show_low_stock_count'] == 1 || json['show_low_stock_count'] == true) ? true : false;
-    minimumStockForWarning = int.tryParse(json['minimum_stock_for_warning'].toString()) ?? 0;
-    metaData = json['meta_data'] != null ? MetaSeoData.fromJson(json['meta_data']) : null;
-    verifiedSeller = (json['verified_seller'] == 1 || json['verified_seller'] == true);
+    showLowStockCount =
+        (json['show_low_stock_count'] == 1 ||
+            json['show_low_stock_count'] == true)
+        ? true
+        : false;
+    minimumStockForWarning =
+        int.tryParse(json['minimum_stock_for_warning'].toString()) ?? 0;
+    metaData = json['meta_data'] != null
+        ? MetaSeoData.fromJson(json['meta_data'])
+        : null;
+    verifiedSeller =
+        (json['verified_seller'] == 1 || json['verified_seller'] == true);
     canEditOrder = TypeConverter.getBool(json['can_edit_order']);
   }
 
@@ -475,7 +491,7 @@ class MetaSeoData {
     this.metaMaxSnippetValue,
     this.metaMaxVideoPreview,
     this.metaMaxImagePreviewValue,
-    this.metaMaxVideoPreviewValue
+    this.metaMaxVideoPreviewValue,
   });
 
   MetaSeoData.fromJson(Map<String, dynamic> json) {
@@ -508,7 +524,6 @@ class MetaSeoData {
     return data;
   }
 }
-
 
 class EmployeeInfo {
   int? id;
@@ -766,7 +781,9 @@ class Subscription {
     isCanceled = json['is_canceled'].toString();
     canceledBy = json['canceled_by'];
     validity = json['validity'];
-    package = json['package'] != null ? Package.fromJson(json['package']) : null;
+    package = json['package'] != null
+        ? Package.fromJson(json['package'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {

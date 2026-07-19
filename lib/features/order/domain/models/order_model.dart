@@ -1,4 +1,4 @@
-import 'package:sixam_mart_store/helper/type_converter.dart';
+import 'package:wekala_vendor/helper/type_converter.dart';
 
 class PaginatedOrderModel {
   int? totalSize;
@@ -189,7 +189,9 @@ class OrderModel {
     canceled = json['canceled'];
     refundRequested = json['refund_requested'];
     refunded = json['refunded'];
-    deliveryAddress = json['delivery_address'] != null ? DeliveryAddress.fromJson(json['delivery_address']) : null;
+    deliveryAddress = json['delivery_address'] != null
+        ? DeliveryAddress.fromJson(json['delivery_address'])
+        : null;
     scheduled = json['scheduled'];
     storeDiscountAmount = json['store_discount_amount']?.toDouble();
     storeName = json['store_name'];
@@ -203,17 +205,21 @@ class OrderModel {
     if (json['order_attachment_full_url'] != null) {
       orderAttachmentFullUrl = [];
       json['order_attachment_full_url'].forEach((v) {
-        if(v != null) {
+        if (v != null) {
           orderAttachmentFullUrl!.add(v);
         }
       });
     }
     moduleType = json['module_type'];
     prescriptionOrder = json['prescription_order'];
-    customer = json['customer'] != null ? Customer.fromJson(json['customer']) : null;
+    customer = json['customer'] != null
+        ? Customer.fromJson(json['customer'])
+        : null;
     dmTips = json['dm_tips']?.toDouble();
     processingTime = json['processing_time'];
-    deliveryMan = json['delivery_man'] != null ? DeliveryMan.fromJson(json['delivery_man']) : null;
+    deliveryMan = json['delivery_man'] != null
+        ? DeliveryMan.fromJson(json['delivery_man'])
+        : null;
     taxStatus = json['tax_status'] == 'included' ? true : false;
     cutlery = json['cutlery'];
     unavailableItemNote = json['unavailable_item_note'];
@@ -221,7 +227,7 @@ class OrderModel {
     if (json['order_proof_full_url'] != null) {
       orderProofFullUrl = [];
       json['order_proof_full_url'].forEach((v) {
-        if(v != null) {
+        if (v != null) {
           orderProofFullUrl!.add(v);
         }
       });
@@ -234,8 +240,10 @@ class OrderModel {
     }
     additionalCharge = json['additional_charge']?.toDouble() ?? 0;
     isGuest = json['is_guest'];
-    flashAdminDiscountAmount = json['flash_admin_discount_amount']?.toDouble() ?? 0;
-    flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble() ?? 0;
+    flashAdminDiscountAmount =
+        json['flash_admin_discount_amount']?.toDouble() ?? 0;
+    flashStoreDiscountAmount =
+        json['flash_store_discount_amount']?.toDouble() ?? 0;
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
     bringChangeAmount = json['bring_change_amount']?.toDouble();
@@ -245,7 +253,8 @@ class OrderModel {
     proDiscount = json['pro_discount']?.toDouble();
     benefitType = json['benefit_type'];
     deliveryOfferType = json['delivery_offer_type'];
-    deliveryFeeReductionAmount = json['delivery_fee_reduction_amount']?.toDouble();
+    deliveryFeeReductionAmount = json['delivery_fee_reduction_amount']
+        ?.toDouble();
   }
 
   Map<String, dynamic> toJson() {

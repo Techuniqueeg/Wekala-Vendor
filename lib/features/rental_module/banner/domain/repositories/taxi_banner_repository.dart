@@ -1,5 +1,5 @@
-import 'package:sixam_mart_store/api/api_client.dart';
-import 'package:sixam_mart_store/features/rental_module/banner/domain/repositories/taxi_banner_repository_interface.dart';
+import 'package:wekala_vendor/api/api_client.dart';
+import 'package:wekala_vendor/features/rental_module/banner/domain/repositories/taxi_banner_repository_interface.dart';
 
 class TaxiBannerRepository implements TaxiBannerRepositoryInterface {
   final ApiClient apiClient;
@@ -29,5 +29,4 @@ class TaxiBannerRepository implements TaxiBannerRepositoryInterface {
   Future update(Map<String, dynamic> body) {
     throw UnimplementedError();
   }
-
 }

@@ -1,9 +1,9 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_store/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_store/features/category/domain/models/assignable_food_model.dart';
-import 'package:sixam_mart_store/features/category/domain/models/category_model.dart';
-import 'package:sixam_mart_store/features/category/domain/services/category_service_interface.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/common/widgets/custom_snackbar_widget.dart';
+import 'package:wekala_vendor/features/category/domain/models/assignable_food_model.dart';
+import 'package:wekala_vendor/features/category/domain/models/category_model.dart';
+import 'package:wekala_vendor/features/category/domain/services/category_service_interface.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
 import 'package:get/get.dart';
 
 class CategoryController extends GetxController implements GetxService {
@@ -104,8 +104,16 @@ class CategoryController extends GetxController implements GetxService {
   int? get assignableUnassignedCount => _assignableUnassignedCount;
 
   // Display keys → API numeric values (0 = normal, 1 = medium, 2 = high)
-  static const Map<String, String> _priorityValueMap = {'normal': '0', 'medium': '1', 'high': '2'};
-  static const Map<int, String> _priorityKeyMap = {0: 'normal', 1: 'medium', 2: 'high'};
+  static const Map<String, String> _priorityValueMap = {
+    'normal': '0',
+    'medium': '1',
+    'high': '2',
+  };
+  static const Map<int, String> _priorityKeyMap = {
+    0: 'normal',
+    1: 'medium',
+    2: 'high',
+  };
 
   final List<String> priorityList = ['normal', 'medium', 'high'];
 
@@ -121,11 +129,15 @@ class CategoryController extends GetxController implements GetxService {
   String? _selectedTaxRate;
   String? get selectedTaxRate => _selectedTaxRate;
 
-  Future<void> getCategoryList({bool isRestaurantWise = false, String? search}) async {
+  Future<void> getCategoryList({
+    bool isRestaurantWise = false,
+    String? search,
+  }) async {
     _categoryList = null;
     _isMainCategoryLoading = true;
     update();
-    List<CategoryModel>? categoryList = await categoryServiceInterface.getCategoryList(isRestaurantWise: isRestaurantWise, search: search);
+    List<CategoryModel>? categoryList = await categoryServiceInterface
+        .getCategoryList(isRestaurantWise: isRestaurantWise, search: search);
     if (categoryList != null) {
       _categoryList = [];
       _categoryList = categoryList;
@@ -134,8 +146,12 @@ class CategoryController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getSubCategoryList(int categoryID, {bool isRestaurantWise = false}) async {
-    List<CategoryModel>? subCategoryList = await categoryServiceInterface.getSubCategoryList(categoryID, isRestaurantWise: isRestaurantWise);
+  Future<void> getSubCategoryList(
+    int categoryID, {
+    bool isRestaurantWise = false,
+  }) async {
+    List<CategoryModel>? subCategoryList = await categoryServiceInterface
+        .getSubCategoryList(categoryID, isRestaurantWise: isRestaurantWise);
     if (subCategoryList != null) {
       _subCategoryList = [];
       _subCategoryList = subCategoryList;
@@ -207,12 +223,18 @@ class CategoryController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> setCategoryAndSubCategoryForAiData({String? categoryId, String? subCategoryId}) async {
+  Future<void> setCategoryAndSubCategoryForAiData({
+    String? categoryId,
+    String? subCategoryId,
+  }) async {
     if (categoryId != null) {
       _selectedCategoryID = categoryId;
       await getSubCategoryList(int.parse(categoryId)).then((value) {
         if (_subCategoryList != null && _subCategoryList!.isNotEmpty) {
-          if (subCategoryId != null && _subCategoryList!.any((element) => element.id == int.parse(subCategoryId))) {
+          if (subCategoryId != null &&
+              _subCategoryList!.any(
+                (element) => element.id == int.parse(subCategoryId),
+              )) {
             _selectedSubCategoryID = subCategoryId;
           }
           update();
@@ -232,7 +254,11 @@ class CategoryController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getCategoryItemList({required String offset, required int id, bool willUpdate = true}) async {
+  Future<void> getCategoryItemList({
+    required String offset,
+    required int id,
+    bool willUpdate = true,
+  }) async {
     if (offset == '1') {
       _offsetList = [];
       _offset = 1;
@@ -243,7 +269,11 @@ class CategoryController extends GetxController implements GetxService {
     }
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
-      ItemModel? itemModel = await categoryServiceInterface.getCategoryItemList(offset: offset, id: id, isSubCategory: _isSubCategory!);
+      ItemModel? itemModel = await categoryServiceInterface.getCategoryItemList(
+        offset: offset,
+        id: id,
+        isSubCategory: _isSubCategory!,
+      );
       if (itemModel != null) {
         if (offset == '1') {
           _itemList = [];
@@ -298,10 +328,14 @@ class CategoryController extends GetxController implements GetxService {
     }
   }
 
-  Future<CategoryModel?> addStoreCategoryApi(List<Translation> translations, String priority) async {
+  Future<CategoryModel?> addStoreCategoryApi(
+    List<Translation> translations,
+    String priority,
+  ) async {
     _isSubmitLoading = true;
     update();
-    final CategoryModel? created = await categoryServiceInterface.addStoreCategory(translations, priority, _pickedCategoryImage);
+    final CategoryModel? created = await categoryServiceInterface
+        .addStoreCategory(translations, priority, _pickedCategoryImage);
     _isSubmitLoading = false;
     if (created != null) {
       resetMyCategoryForm();
@@ -311,10 +345,19 @@ class CategoryController extends GetxController implements GetxService {
     return created;
   }
 
-  Future<void> updateStoreCategoryApi(int id, List<Translation> translations, String priority) async {
+  Future<void> updateStoreCategoryApi(
+    int id,
+    List<Translation> translations,
+    String priority,
+  ) async {
     _isSubmitLoading = true;
     update();
-    final bool success = await categoryServiceInterface.updateStoreCategory(id, translations, priority, _pickedCategoryImage);
+    final bool success = await categoryServiceInterface.updateStoreCategory(
+      id,
+      translations,
+      priority,
+      _pickedCategoryImage,
+    );
     _isSubmitLoading = false;
     if (success) {
       Get.back();
@@ -331,7 +374,8 @@ class CategoryController extends GetxController implements GetxService {
   Future<void> getMyCategoryList({String search = ''}) async {
     _isMyCategoryLoading = true;
     update();
-    final List<CategoryModel>? list = await categoryServiceInterface.getMyCategoryList(search: search);
+    final List<CategoryModel>? list = await categoryServiceInterface
+        .getMyCategoryList(search: search);
     if (list != null) {
       _myCategoryList = list;
       _isMyCategoryFeatureEnabled = true;
@@ -355,7 +399,10 @@ class CategoryController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getStoreCategoryItemList({required String offset, required int id}) async {
+  Future<void> getStoreCategoryItemList({
+    required String offset,
+    required int id,
+  }) async {
     if (offset == '1') {
       _storeCategoryItemOffsetList.clear();
       _storeCategoryItemOffset = 1;
@@ -364,7 +411,8 @@ class CategoryController extends GetxController implements GetxService {
     }
     if (!_storeCategoryItemOffsetList.contains(offset)) {
       _storeCategoryItemOffsetList.add(offset);
-      final ItemModel? model = await categoryServiceInterface.getStoreCategoryItems(id, offset: offset);
+      final ItemModel? model = await categoryServiceInterface
+          .getStoreCategoryItems(id, offset: offset);
       if (model != null) {
         if (offset == '1') _storeCategoryItemList = [];
         _storeCategoryItemList!.addAll(model.items ?? []);
@@ -395,9 +443,15 @@ class CategoryController extends GetxController implements GetxService {
     if (index == -1) return;
     _myCategoryList![index].status = newStatus;
     update();
-    final bool success = await categoryServiceInterface.updateCategoryStatus(id, newStatus);
+    final bool success = await categoryServiceInterface.updateCategoryStatus(
+      id,
+      newStatus,
+    );
     if (success) {
-      showCustomSnackBar('category_status_updated_successfully'.tr, isError: false);
+      showCustomSnackBar(
+        'category_status_updated_successfully'.tr,
+        isError: false,
+      );
     } else {
       _myCategoryList![index].status = currentStatus;
       update();
@@ -405,14 +459,21 @@ class CategoryController extends GetxController implements GetxService {
   }
 
   Future<void> pickCategoryImage() async {
-    final XFile? file = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 80);
+    final XFile? file = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
     if (file != null) {
       _pickedCategoryImage = file;
       update();
     }
   }
 
-  Future<void> getAssignableFoods({required String offset, required int categoryId, String search = ''}) async {
+  Future<void> getAssignableFoods({
+    required String offset,
+    required int categoryId,
+    String search = '',
+  }) async {
     if (offset == '1') {
       _assignableFoodOffsetList.clear();
       _assignableFoodOffset = 1;
@@ -421,7 +482,8 @@ class CategoryController extends GetxController implements GetxService {
     }
     if (!_assignableFoodOffsetList.contains(offset)) {
       _assignableFoodOffsetList.add(offset);
-      final AssignableFoodModel? model = await categoryServiceInterface.getAssignableFoods(categoryId, offset: offset, search: search);
+      final AssignableFoodModel? model = await categoryServiceInterface
+          .getAssignableFoods(categoryId, offset: offset, search: search);
       if (model != null) {
         if (offset == '1') {
           _assignableFoodList = [];
@@ -456,7 +518,10 @@ class CategoryController extends GetxController implements GetxService {
   Future<bool> assignFoodsToCategory(int categoryId, List<int> foodIds) async {
     _isAssignSubmitLoading = true;
     update();
-    final bool success = await categoryServiceInterface.assignFoodsToCategory(categoryId, foodIds);
+    final bool success = await categoryServiceInterface.assignFoodsToCategory(
+      categoryId,
+      foodIds,
+    );
     _isAssignSubmitLoading = false;
     update();
     return success;

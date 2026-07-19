@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_store/common/widgets/custom_app_bar_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_image_widget.dart';
-import 'package:sixam_mart_store/common/widgets/network_video_preview_widget.dart';
-import 'package:sixam_mart_store/features/reels/domain/models/reel_model.dart';
-import 'package:sixam_mart_store/helper/date_converter_helper.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/custom_app_bar_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_image_widget.dart';
+import 'package:wekala_vendor/common/widgets/network_video_preview_widget.dart';
+import 'package:wekala_vendor/features/reels/domain/models/reel_model.dart';
+import 'package:wekala_vendor/helper/date_converter_helper.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class ReelDetailsScreen extends StatelessWidget {
   final Reel reel;
@@ -48,7 +48,8 @@ class ReelDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color statusColor = _statusColor(context);
-    final bool hasVideo = reel.videoFullUrl != null && reel.videoFullUrl!.isNotEmpty;
+    final bool hasVideo =
+        reel.videoFullUrl != null && reel.videoFullUrl!.isNotEmpty;
 
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'reels_details'.tr),
@@ -58,7 +59,10 @@ class ReelDetailsScreen extends StatelessWidget {
           children: [
             _buildPreview(context, hasVideo),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+              padding: const EdgeInsets.symmetric(
+                horizontal: Dimensions.paddingSizeDefault,
+                vertical: Dimensions.paddingSizeSmall,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -79,18 +83,31 @@ class ReelDetailsScreen extends StatelessWidget {
   Widget _buildPreview(BuildContext context, bool hasVideo) {
     if (hasVideo) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('video'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
-          ClipRRect(
-            borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeExtraSmall)),
-            child: NetworkVideoPreviewWidget(
-              videoFile: reel.videoFullUrl!,
-              height: MediaQuery.of(context).size.height * 0.45,
+        padding: const EdgeInsets.symmetric(
+          horizontal: Dimensions.paddingSizeDefault,
+          vertical: Dimensions.paddingSizeSmall,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'video'.tr,
+              style: robotoMedium.copyWith(
+                fontSize: Dimensions.fontSizeDefault,
+              ),
             ),
-          ),
-        ]),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+            ClipRRect(
+              borderRadius: BorderRadius.all(
+                Radius.circular(Dimensions.paddingSizeExtraSmall),
+              ),
+              child: NetworkVideoPreviewWidget(
+                videoFile: reel.videoFullUrl!,
+                height: MediaQuery.of(context).size.height * 0.45,
+              ),
+            ),
+          ],
+        ),
       );
     }
 
@@ -98,10 +115,14 @@ class ReelDetailsScreen extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: height,
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimensions.paddingSizeDefault,
+        vertical: Dimensions.paddingSizeSmall,
+      ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-        child: reel.thumbnailFullUrl != null && reel.thumbnailFullUrl!.isNotEmpty
+        child:
+            reel.thumbnailFullUrl != null && reel.thumbnailFullUrl!.isNotEmpty
             ? CustomImageWidget(
                 image: reel.thumbnailFullUrl!,
                 width: double.infinity,
@@ -137,10 +158,17 @@ class ReelDetailsScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text('reel_id'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                  Text(
+                    'reel_id'.tr,
+                    style: robotoMedium.copyWith(
+                      fontSize: Dimensions.fontSizeSmall,
+                    ),
+                  ),
                   Text(
                     ' #${reel.id ?? ''}',
-                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    style: robotoBold.copyWith(
+                      fontSize: Dimensions.fontSizeSmall,
+                    ),
                   ),
                 ],
               ),
@@ -208,12 +236,15 @@ class ReelDetailsScreen extends StatelessWidget {
                     value: _formatDate(reel.createdAt),
                   ),
                 ),
-            
+
                 Container(
-                  margin: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                  width: 2, color: Theme.of(context).disabledColor.withAlpha(100),
+                  margin: EdgeInsets.symmetric(
+                    horizontal: Dimensions.paddingSizeDefault,
+                  ),
+                  width: 2,
+                  color: Theme.of(context).disabledColor.withAlpha(100),
                 ),
-            
+
                 Expanded(
                   child: _buildLabelValue(
                     context,
@@ -229,7 +260,11 @@ class ReelDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLabelValue(BuildContext context, {required String label, required String value}) {
+  Widget _buildLabelValue(
+    BuildContext context, {
+    required String label,
+    required String value,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

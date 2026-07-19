@@ -1,16 +1,19 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_store/api/api_client.dart';
-import 'package:sixam_mart_store/common/models/response_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_cancellation_body_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/edit_history_log_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_details_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart_store/features/order/domain/models/update_status_body_model.dart';
+import 'package:wekala_vendor/api/api_client.dart';
+import 'package:wekala_vendor/common/models/response_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_cancellation_body_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/edit_history_log_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_details_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/order_model.dart';
+import 'package:wekala_vendor/features/order/domain/models/update_status_body_model.dart';
 
 abstract class OrderServiceInterface {
   Future<List<OrderModel>?> getCurrentOrders();
   Future<PaginatedOrderModel?> getPaginatedOrderList(int offset, String status);
-  Future<ResponseModel> updateOrderStatus(UpdateStatusBodyModel updateStatusBody, List<MultipartBody> proofAttachment);
+  Future<ResponseModel> updateOrderStatus(
+    UpdateStatusBodyModel updateStatusBody,
+    List<MultipartBody> proofAttachment,
+  );
   Future<List<OrderDetailsModel>?> getOrderDetails(int orderID);
   Future<EditHistoryLogModel?> getEditHistoryLog(int orderId, int offset);
   Future<OrderModel?> getOrderWithId(int orderId);

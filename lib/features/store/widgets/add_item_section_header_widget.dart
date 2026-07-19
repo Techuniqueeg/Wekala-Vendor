@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart_store/common/widgets/custom_ink_well_widget.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/widgets/custom_ink_well_widget.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class AddItemSectionHeaderWidget extends StatelessWidget {
   final String title;
@@ -34,7 +34,6 @@ class AddItemSectionHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -51,15 +50,19 @@ class AddItemSectionHeaderWidget extends StatelessWidget {
                         child: Text.rich(
                           TextSpan(
                             text: title,
-                            children: isRequired ? [
-                              TextSpan(
-                                text: ' ${requiredText ?? '*'}',
-                                style: robotoSemiBold.copyWith(
-                                  color: Theme.of(context).colorScheme.error,
-                                  fontSize: Dimensions.fontSizeSmall,
-                                ),
-                              ),
-                            ] : null,
+                            children: isRequired
+                                ? [
+                                    TextSpan(
+                                      text: ' ${requiredText ?? '*'}',
+                                      style: robotoSemiBold.copyWith(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.error,
+                                        fontSize: Dimensions.fontSizeSmall,
+                                      ),
+                                    ),
+                                  ]
+                                : null,
                           ),
                           style: robotoSemiBold.copyWith(
                             fontSize: Dimensions.fontSizeDefault,
@@ -67,7 +70,7 @@ class AddItemSectionHeaderWidget extends StatelessWidget {
                         ),
                       ),
 
-                      if(showAction) ...[
+                      if (showAction) ...[
                         const SizedBox(width: Dimensions.paddingSizeSmall),
                         CustomInkWellWidget(
                           radius: Dimensions.radiusDefault,
@@ -88,7 +91,9 @@ class AddItemSectionHeaderWidget extends StatelessWidget {
                                       size: Dimensions.fontSizeSmall,
                                       color: actionColor,
                                     ),
-                                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                    const SizedBox(
+                                      width: Dimensions.paddingSizeExtraSmall,
+                                    ),
 
                                     Text(
                                       isLoading ? 'Generating' : actionText,
@@ -106,23 +111,24 @@ class AddItemSectionHeaderWidget extends StatelessWidget {
                       ],
                     ],
                   ),
-                  SizedBox(height: Dimensions.paddingSizeExtraSmall,),
+                  SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                  if(subTitle != null) Text(
-                    subTitle!,
-                    style: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeDefault,
-                      color: Theme.of(context).disabledColor.withValues(alpha: 0.95),
+                  if (subTitle != null)
+                    Text(
+                      subTitle!,
+                      style: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeDefault,
+                        color: Theme.of(
+                          context,
+                        ).disabledColor.withValues(alpha: 0.95),
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
-
-
           ],
         ),
-        SizedBox(height: Dimensions.paddingSizeExtraLarge,),
+        SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
         child,
       ],
@@ -154,11 +160,10 @@ class AiGenerateWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-       if(title != null || showAction) ...[
+        if (title != null || showAction) ...[
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -170,14 +175,14 @@ class AiGenerateWrapper extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            title??'',
+                            title ?? '',
                             style: robotoSemiBold.copyWith(
                               fontSize: Dimensions.fontSizeLarge,
                             ),
                           ),
                         ),
 
-                        if(showAction) ...[
+                        if (showAction) ...[
                           const SizedBox(width: Dimensions.paddingSizeSmall),
                           CustomInkWellWidget(
                             radius: Dimensions.radiusDefault,
@@ -198,7 +203,9 @@ class AiGenerateWrapper extends StatelessWidget {
                                         size: Dimensions.fontSizeSmall,
                                         color: actionColor,
                                       ),
-                                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                      const SizedBox(
+                                        width: Dimensions.paddingSizeExtraSmall,
+                                      ),
 
                                       Text(
                                         isLoading ? 'Generating' : actionText,
@@ -221,7 +228,7 @@ class AiGenerateWrapper extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: Dimensions.paddingSizeSmall,),
+          SizedBox(height: Dimensions.paddingSizeSmall),
         ],
 
         child,

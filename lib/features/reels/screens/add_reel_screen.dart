@@ -3,26 +3,27 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_store/common/models/config_model.dart';
-import 'package:sixam_mart_store/common/widgets/custom_app_bar_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_asset_image_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_button_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_image_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_store/common/widgets/custom_text_field_widget.dart';
-import 'package:sixam_mart_store/features/auth/controllers/auth_controller.dart';
-import 'package:sixam_mart_store/features/reels/controllers/reels_controller.dart';
-import 'package:sixam_mart_store/features/reels/domain/models/reel_model.dart';
-import 'package:sixam_mart_store/features/reels/widgets/reel_item_selector_widget.dart';
-import 'package:sixam_mart_store/features/reels/widgets/reel_preview_dialog_widget.dart';
-import 'package:sixam_mart_store/features/rental_module/provider/domain/models/vehicle_list_model.dart' as vehicle_model;
-import 'package:sixam_mart_store/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
-import 'package:sixam_mart_store/helper/date_converter_helper.dart';
-import 'package:sixam_mart_store/helper/image_size_checker.dart';
-import 'package:sixam_mart_store/util/dimensions.dart';
-import 'package:sixam_mart_store/util/images.dart';
-import 'package:sixam_mart_store/util/styles.dart';
+import 'package:wekala_vendor/common/models/config_model.dart';
+import 'package:wekala_vendor/common/widgets/custom_app_bar_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_asset_image_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_button_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_image_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_snackbar_widget.dart';
+import 'package:wekala_vendor/common/widgets/custom_text_field_widget.dart';
+import 'package:wekala_vendor/features/auth/controllers/auth_controller.dart';
+import 'package:wekala_vendor/features/reels/controllers/reels_controller.dart';
+import 'package:wekala_vendor/features/reels/domain/models/reel_model.dart';
+import 'package:wekala_vendor/features/reels/widgets/reel_item_selector_widget.dart';
+import 'package:wekala_vendor/features/reels/widgets/reel_preview_dialog_widget.dart';
+import 'package:wekala_vendor/features/rental_module/provider/domain/models/vehicle_list_model.dart'
+    as vehicle_model;
+import 'package:wekala_vendor/features/splash/controllers/splash_controller.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/helper/date_converter_helper.dart';
+import 'package:wekala_vendor/helper/image_size_checker.dart';
+import 'package:wekala_vendor/util/dimensions.dart';
+import 'package:wekala_vendor/util/images.dart';
+import 'package:wekala_vendor/util/styles.dart';
 
 class AddReelScreen extends StatefulWidget {
   final Reel? reel;
@@ -32,12 +33,14 @@ class AddReelScreen extends StatefulWidget {
   State<AddReelScreen> createState() => _AddReelScreenState();
 }
 
-class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateMixin {
+class _AddReelScreenState extends State<AddReelScreen>
+    with TickerProviderStateMixin {
   final List<TextEditingController> _descriptionController = [];
   final List<FocusNode> _descriptionFocusNode = [];
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  final List<Language>? _languageList = Get.find<SplashController>().configModel!.language;
+  final List<Language>? _languageList =
+      Get.find<SplashController>().configModel!.language;
   TabController? _tabController;
   final List<Tab> _tabs = [];
 
@@ -48,7 +51,7 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
   XFile? _thumbnailImage;
   XFile? _mediaFile;
   bool _isVideoFile = false;
-  
+
   bool _orderNowButton = false;
   int? _selectedProductId;
 
@@ -58,14 +61,16 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
   late bool _isUpdate;
 
   String get _maxFileSizeText {
-    final double maxFileSize = Get.find<SplashController>().configModel!.validationConfig!.maxFileSize;
-    if(maxFileSize % 1 == 0) {
+    final double maxFileSize =
+        Get.find<SplashController>().configModel!.validationConfig!.maxFileSize;
+    if (maxFileSize % 1 == 0) {
       return maxFileSize.toInt().toString();
     }
     return maxFileSize.toString();
   }
 
-  String get _imageSizeErrorText => 'image_size_exceeds'.trParams({'size' : _maxFileSizeText});
+  String get _imageSizeErrorText =>
+      'image_size_exceeds'.trParams({'size': _maxFileSizeText});
 
   @override
   void initState() {
@@ -87,7 +92,8 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (_isUpdate && widget.reel != null) {
         // Fetch full reel details with product_id
-        final Reel? reelDetails = await Get.find<ReelsController>().getReelDetails(widget.reel!.id!);
+        final Reel? reelDetails = await Get.find<ReelsController>()
+            .getReelDetails(widget.reel!.id!);
         if (reelDetails != null) {
           _selectedProductId = reelDetails.productId;
         }
@@ -163,7 +169,9 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
     if (data == null) return [];
 
     if (isRental && data is List<vehicle_model.Vehicles>) {
-      return data.map((vehicle) => Item(id: vehicle.id, name: vehicle.name)).toList();
+      return data
+          .map((vehicle) => Item(id: vehicle.id, name: vehicle.name))
+          .toList();
     } else if (!isRental && data is List<Item>) {
       return data;
     }
@@ -174,7 +182,9 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
   Widget build(BuildContext context) {
     bool isRental = Get.find<AuthController>().getModuleType() == 'rental';
     return Scaffold(
-      appBar: CustomAppBarWidget(title: _isUpdate ? 'update_reel'.tr : 'create_reel'.tr),
+      appBar: CustomAppBarWidget(
+        title: _isUpdate ? 'update_reel'.tr : 'create_reel'.tr,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -182,23 +192,25 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
               key: _formKey,
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildReelInfoSection(),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  _buildReelInfoSection(),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                    _buildReelValidationSection(),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  _buildReelValidationSection(),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                    _buildThumbnailUploadSection(),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  _buildThumbnailUploadSection(),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                    _buildFileUploadSection(),
+                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                  _buildFileUploadSection(),
-                  const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                  _buildCallToActionSection(),
-                  const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-                ]),
+                    _buildCallToActionSection(),
+                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                  ],
+                ),
               ),
             ),
           ),
@@ -215,20 +227,45 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              const CustomAssetImageWidget(Images.reelPreview, height: 100, width: 100),
+              const CustomAssetImageWidget(
+                Images.reelPreview,
+                height: 100,
+                width: 100,
+              ),
               Positioned(
-                bottom: -15, left: -3, right: -3,
+                bottom: -15,
+                left: -3,
+                right: -3,
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    borderRadius: BorderRadius.circular(
+                      Dimensions.radiusDefault,
+                    ),
                     color: Theme.of(context).primaryColor,
                   ),
-                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                  child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(Icons.remove_red_eye_outlined, size: 14, color: Theme.of(context).cardColor),
-                    const SizedBox(width: 2),
-                    Text('preview'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor)),
-                  ]),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 5,
+                    vertical: 2,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.remove_red_eye_outlined,
+                        size: 14,
+                        color: Theme.of(context).cardColor,
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        'preview'.tr,
+                        style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeExtraSmall,
+                          color: Theme.of(context).cardColor,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -259,145 +296,192 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
 
   Widget _buildReelInfoSection() {
     return _sectionCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('reel_info'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-        Text(
-          'upload_a_video_and_add_details_to_create_a_new_reel_for_your_store'.tr,
-          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
-
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'reel_info'.tr,
+            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
           ),
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: Column(children: [
-            SizedBox(
-              height: 40,
-              child: TabBar(
-                tabAlignment: TabAlignment.start,
-                controller: _tabController,
-                indicatorColor: Theme.of(context).primaryColor,
-                indicatorWeight: 3,
-                labelColor: Theme.of(context).primaryColor,
-                unselectedLabelColor: Theme.of(context).disabledColor,
-                unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-                labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
-                labelPadding: const EdgeInsets.only(right: Dimensions.radiusDefault),
-                isScrollable: true,
-                indicatorSize: TabBarIndicatorSize.tab,
-                dividerColor: Colors.transparent,
-                tabs: _tabs,
-                onTap: (int? value) {
-                  setState(() {});
-                },
-              ),
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+          Text(
+            'upload_a_video_and_add_details_to_create_a_new_reel_for_your_store'
+                .tr,
+            style: robotoRegular.copyWith(
+              color: Theme.of(context).disabledColor,
+              fontSize: Dimensions.fontSizeSmall,
             ),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            const Padding(
-              padding: EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-              child: Divider(height: 0),
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             ),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 40,
+                  child: TabBar(
+                    tabAlignment: TabAlignment.start,
+                    controller: _tabController,
+                    indicatorColor: Theme.of(context).primaryColor,
+                    indicatorWeight: 3,
+                    labelColor: Theme.of(context).primaryColor,
+                    unselectedLabelColor: Theme.of(context).disabledColor,
+                    unselectedLabelStyle: robotoRegular.copyWith(
+                      color: Theme.of(context).disabledColor,
+                      fontSize: Dimensions.fontSizeSmall,
+                    ),
+                    labelStyle: robotoBold.copyWith(
+                      fontSize: Dimensions.fontSizeDefault,
+                      color: Theme.of(context).primaryColor,
+                    ),
+                    labelPadding: const EdgeInsets.only(
+                      right: Dimensions.radiusDefault,
+                    ),
+                    isScrollable: true,
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    dividerColor: Colors.transparent,
+                    tabs: _tabs,
+                    onTap: (int? value) {
+                      setState(() {});
+                    },
+                  ),
+                ),
 
-            CustomTextFieldWidget(
-              hintText: 'short_description'.tr,
-              labelText: '${'short_description'.tr} (${_tabController!.index == 0 ? 'default'.tr : _languageList![_tabController!.index].value ?? ''})',
-              controller: _descriptionController[_tabController!.index],
-              focusNode: _descriptionFocusNode[_tabController!.index],
-              capitalization: TextCapitalization.sentences,
-              maxLines: 3,
-              showTitle: false,
-              required: _tabController!.index == 0,
-              maxLength: 100,
-              validator: (value) {
-                if (_tabController!.index == 0 && (value == null || value.trim().isEmpty)) {
-                  return 'enter_short_description'.tr;
-                }
-                return null;
-              },
+                const Padding(
+                  padding: EdgeInsets.only(
+                    bottom: Dimensions.paddingSizeDefault,
+                  ),
+                  child: Divider(height: 0),
+                ),
+
+                CustomTextFieldWidget(
+                  hintText: 'short_description'.tr,
+                  labelText:
+                      '${'short_description'.tr} (${_tabController!.index == 0 ? 'default'.tr : _languageList![_tabController!.index].value ?? ''})',
+                  controller: _descriptionController[_tabController!.index],
+                  focusNode: _descriptionFocusNode[_tabController!.index],
+                  capitalization: TextCapitalization.sentences,
+                  maxLines: 3,
+                  showTitle: false,
+                  required: _tabController!.index == 0,
+                  maxLength: 100,
+                  validator: (value) {
+                    if (_tabController!.index == 0 &&
+                        (value == null || value.trim().isEmpty)) {
+                      return 'enter_short_description'.tr;
+                    }
+                    return null;
+                  },
+                ),
+              ],
             ),
-          ]),
-        ),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildReelValidationSection() {
     return _sectionCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('reel_validation'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-        Text(
-          'here_you_can_setup_the_food_information'.tr,
-          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
-
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'reel_validation'.tr,
+            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
           ),
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: Row(children: [
-            Expanded(
-              child: _buildRadioOption(
-                title: 'all_time'.tr,
-                subtitle: 'this_reel_will_always_be_visible_to_customers'.tr,
-                value: 0,
-              ),
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+          Text(
+            'here_you_can_setup_the_food_information'.tr,
+            style: robotoRegular.copyWith(
+              color: Theme.of(context).disabledColor,
+              fontSize: Dimensions.fontSizeSmall,
             ),
-            const SizedBox(width: Dimensions.paddingSizeSmall),
-            Expanded(
-              child: _buildRadioOption(
-                title: 'custom_schedule'.tr,
-                subtitle: 'specify_the_start_and_end_dates_for_the_reel'.tr,
-                value: 1,
-              ),
-            ),
-          ]),
-        ),
-
-        if (_scheduleType == 1) ...[
+          ),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
-          InkWell(
-            onTap: () async {
-              DateTimeRange? dateTimeRange = await showDateRangePicker(
-                initialEntryMode: DatePickerEntryMode.calendar,
-                context: context,
-                firstDate: DateTime.now(),
-                lastDate: DateTime(3000),
-                currentDate: DateTime.now(),
-                initialDateRange: _selectedDateRange,
-              );
-
-              if (dateTimeRange != null) {
-                _selectedDateRange = dateTimeRange;
-                String firstDate = DateConverterHelper.stringToMDY(dateTimeRange.start.toString());
-                String lastDate = DateConverterHelper.stringToMDY(dateTimeRange.end.toString());
-                _dateRangeController.text = '$firstDate - $lastDate';
-                setState(() {});
-              }
-            },
-            child: CustomTextFieldWidget(
-              controller: _dateRangeController,
-              hintText: 'select_date'.tr,
-              labelText: 'select_date'.tr,
-              showTitle: false,
-              isEnabled: false,
-              suffixChild: Icon(Icons.date_range_rounded, color: Theme.of(context).disabledColor.withValues(alpha: 0.5)),
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            ),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildRadioOption(
+                    title: 'all_time'.tr,
+                    subtitle:
+                        'this_reel_will_always_be_visible_to_customers'.tr,
+                    value: 0,
+                  ),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
+                Expanded(
+                  child: _buildRadioOption(
+                    title: 'custom_schedule'.tr,
+                    subtitle: 'specify_the_start_and_end_dates_for_the_reel'.tr,
+                    value: 1,
+                  ),
+                ),
+              ],
             ),
           ),
+
+          if (_scheduleType == 1) ...[
+            const SizedBox(height: Dimensions.paddingSizeDefault),
+
+            InkWell(
+              onTap: () async {
+                DateTimeRange? dateTimeRange = await showDateRangePicker(
+                  initialEntryMode: DatePickerEntryMode.calendar,
+                  context: context,
+                  firstDate: DateTime.now(),
+                  lastDate: DateTime(3000),
+                  currentDate: DateTime.now(),
+                  initialDateRange: _selectedDateRange,
+                );
+
+                if (dateTimeRange != null) {
+                  _selectedDateRange = dateTimeRange;
+                  String firstDate = DateConverterHelper.stringToMDY(
+                    dateTimeRange.start.toString(),
+                  );
+                  String lastDate = DateConverterHelper.stringToMDY(
+                    dateTimeRange.end.toString(),
+                  );
+                  _dateRangeController.text = '$firstDate - $lastDate';
+                  setState(() {});
+                }
+              },
+              child: CustomTextFieldWidget(
+                controller: _dateRangeController,
+                hintText: 'select_date'.tr,
+                labelText: 'select_date'.tr,
+                showTitle: false,
+                isEnabled: false,
+                suffixChild: Icon(
+                  Icons.date_range_rounded,
+                  color: Theme.of(context).disabledColor.withValues(alpha: 0.5),
+                ),
+              ),
+            ),
+          ],
         ],
-      ]),
+      ),
     );
   }
 
-  Widget _buildRadioOption({required String title, required String subtitle, required int value}) {
+  Widget _buildRadioOption({
+    required String title,
+    required String subtitle,
+    required int value,
+  }) {
     final bool isSelected = _scheduleType == value;
     return InkWell(
       onTap: () {
@@ -406,92 +490,162 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
         });
       },
       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Radio<int>(
-          value: value,
-          groupValue: _scheduleType,
-          onChanged: (int? val) {
-            setState(() {
-              _scheduleType = val!;
-            });
-          },
-          activeColor: Theme.of(context).primaryColor,
-          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          visualDensity: VisualDensity.compact,
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: robotoBold.copyWith(
-                fontSize: Dimensions.fontSizeDefault,
-                color: isSelected ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-              )),
-              const SizedBox(height: 2),
-              Text(subtitle, style: robotoRegular.copyWith(
-                fontSize: Dimensions.fontSizeExtraSmall,
-                color: Theme.of(context).disabledColor,
-              ), maxLines: 2, overflow: TextOverflow.ellipsis),
-            ]),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Radio<int>(
+            value: value,
+            groupValue: _scheduleType,
+            onChanged: (int? val) {
+              setState(() {
+                _scheduleType = val!;
+              });
+            },
+            activeColor: Theme.of(context).primaryColor,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            visualDensity: VisualDensity.compact,
           ),
-        ),
-      ]),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                top: Dimensions.paddingSizeExtraSmall,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: robotoBold.copyWith(
+                      fontSize: Dimensions.fontSizeDefault,
+                      color: isSelected
+                          ? Theme.of(context).textTheme.bodyLarge!.color
+                          : Theme.of(context).disabledColor,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall,
+                      color: Theme.of(context).disabledColor,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildThumbnailUploadSection() {
     return _sectionCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(
-          children: [
-            Flexible(child: Text('upload_thumbnail_image'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
-            Text(' *'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).colorScheme.error)),
-          ],
-        ),
-        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-        Text(
-          'thumbnail_image_format'.trParams({'size' : _maxFileSizeText}),
-          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
-
-        Center(
-          child: DottedBorder(
-            options: RoundedRectDottedBorderOptions(
-              color: Theme.of(context).disabledColor.withValues(alpha: 0.4),
-              strokeWidth: 1,
-              radius: const Radius.circular(Dimensions.radiusDefault),
-            ),
-            child: InkWell(
-              onTap: _pickThumbnailImage,
-              child: Container(
-                height: 120, width: 120,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  color: Theme.of(context).disabledColor.withValues(alpha: 0.04),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  'upload_thumbnail_image'.tr,
+                  style: robotoBold.copyWith(
+                    fontSize: Dimensions.fontSizeLarge,
+                  ),
                 ),
-                child: _thumbnailImage != null
-                    ? ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  child: Image.file(File(_thumbnailImage!.path), height: 120, width: 120, fit: BoxFit.cover),
-                )
-                    : _networkThumbnailUrl != null && _networkThumbnailUrl!.isNotEmpty
-                    ? ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  child: CustomImageWidget(image: _networkThumbnailUrl!, height: 120, width: 120, fit: BoxFit.cover),
-                )
-                    : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(Icons.cloud_upload_outlined, color: Theme.of(context).primaryColor, size: 28),
-                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                  Text('click_to_add'.tr, style: robotoRegular.copyWith(
-                    color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall,
-                  )),
-                ]),
+              ),
+              Text(
+                ' *'.tr,
+                style: robotoBold.copyWith(
+                  fontSize: Dimensions.fontSizeLarge,
+                  color: Theme.of(context).colorScheme.error,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+          Text(
+            'thumbnail_image_format'.trParams({'size': _maxFileSizeText}),
+            style: robotoRegular.copyWith(
+              color: Theme.of(context).disabledColor,
+              fontSize: Dimensions.fontSizeSmall,
+            ),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
+
+          Center(
+            child: DottedBorder(
+              options: RoundedRectDottedBorderOptions(
+                color: Theme.of(context).disabledColor.withValues(alpha: 0.4),
+                strokeWidth: 1,
+                radius: const Radius.circular(Dimensions.radiusDefault),
+              ),
+              child: InkWell(
+                onTap: _pickThumbnailImage,
+                child: Container(
+                  height: 120,
+                  width: 120,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                      Dimensions.radiusDefault,
+                    ),
+                    color: Theme.of(
+                      context,
+                    ).disabledColor.withValues(alpha: 0.04),
+                  ),
+                  child: _thumbnailImage != null
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            Dimensions.radiusDefault,
+                          ),
+                          child: Image.file(
+                            File(_thumbnailImage!.path),
+                            height: 120,
+                            width: 120,
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                      : _networkThumbnailUrl != null &&
+                            _networkThumbnailUrl!.isNotEmpty
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            Dimensions.radiusDefault,
+                          ),
+                          child: CustomImageWidget(
+                            image: _networkThumbnailUrl!,
+                            height: 120,
+                            width: 120,
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                      : Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.cloud_upload_outlined,
+                              color: Theme.of(context).primaryColor,
+                              size: 28,
+                            ),
+                            const SizedBox(
+                              height: Dimensions.paddingSizeExtraSmall,
+                            ),
+                            Text(
+                              'click_to_add'.tr,
+                              style: robotoRegular.copyWith(
+                                color: Theme.of(context).primaryColor,
+                                fontSize: Dimensions.fontSizeSmall,
+                              ),
+                            ),
+                          ],
+                        ),
+                ),
               ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -502,149 +656,240 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
     final String durationUnit = reelsModule?.reelsMaxDurationUnit ?? 'min';
 
     return _sectionCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(
-          children: [
-            Flexible(child: Text('upload_a_file'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
-            Text(' *'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).colorScheme.error)),
-          ],
-        ),
-        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-        Text(
-          'mp4_mov_jpg_png'.tr,
-          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          '${'max_size'.tr}: $maxSizeMb MB · ${'max_duration'.tr}: $maxDuration $durationUnit (9:16 ${'recommended'.tr})',
-          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
-
-        DottedBorder(
-          options: RoundedRectDottedBorderOptions(
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.4),
-            strokeWidth: 1,
-            radius: const Radius.circular(Dimensions.radiusDefault),
-          ),
-          child: InkWell(
-            onTap: _pickMediaFile,
-            child: Container(
-              width: double.infinity,
-              height: 120,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                color: Theme.of(context).disabledColor.withValues(alpha: 0.04),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  'upload_a_file'.tr,
+                  style: robotoBold.copyWith(
+                    fontSize: Dimensions.fontSizeLarge,
+                  ),
+                ),
               ),
-              child: _mediaFile != null
-                ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(Icons.videocam, color: Theme.of(context).primaryColor, size: 36),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
-                    Flexible(
-                      child: Text(
-                        _mediaFile!.name,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ])
-                : _networkVideoUrl != null && _networkVideoUrl!.isNotEmpty
-                  ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Icon(Icons.videocam, color: Theme.of(context).primaryColor, size: 36),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-                      Flexible(
-                        child: Text(
-                          'video_uploaded'.tr,
-                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-                      Text(
-                        'tap_to_change'.tr,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                      ),
-                    ])
-                  : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Icon(Icons.cloud_upload_outlined, color: Theme.of(context).primaryColor, size: 28),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                      Text('click_to_add'.tr, style: robotoRegular.copyWith(
-                        color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall,
-                      )),
-                    ]),
+              Text(
+                ' *'.tr,
+                style: robotoBold.copyWith(
+                  fontSize: Dimensions.fontSizeLarge,
+                  color: Theme.of(context).colorScheme.error,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+          Text(
+            'mp4_mov_jpg_png'.tr,
+            style: robotoRegular.copyWith(
+              color: Theme.of(context).disabledColor,
+              fontSize: Dimensions.fontSizeSmall,
             ),
           ),
-        ),
-      ]),
+          const SizedBox(height: 2),
+          Text(
+            '${'max_size'.tr}: $maxSizeMb MB · ${'max_duration'.tr}: $maxDuration $durationUnit (9:16 ${'recommended'.tr})',
+            style: robotoRegular.copyWith(
+              color: Theme.of(context).disabledColor,
+              fontSize: Dimensions.fontSizeSmall,
+            ),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
+
+          DottedBorder(
+            options: RoundedRectDottedBorderOptions(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.4),
+              strokeWidth: 1,
+              radius: const Radius.circular(Dimensions.radiusDefault),
+            ),
+            child: InkWell(
+              onTap: _pickMediaFile,
+              child: Container(
+                width: double.infinity,
+                height: 120,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  color: Theme.of(
+                    context,
+                  ).disabledColor.withValues(alpha: 0.04),
+                ),
+                child: _mediaFile != null
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.videocam,
+                            color: Theme.of(context).primaryColor,
+                            size: 36,
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+                          Flexible(
+                            child: Text(
+                              _mediaFile!.name,
+                              style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeSmall,
+                                color: Theme.of(context).disabledColor,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      )
+                    : _networkVideoUrl != null && _networkVideoUrl!.isNotEmpty
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.videocam,
+                            color: Theme.of(context).primaryColor,
+                            size: 36,
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+                          Flexible(
+                            child: Text(
+                              'video_uploaded'.tr,
+                              style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeSmall,
+                                color: Theme.of(context).disabledColor,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+                          Text(
+                            'tap_to_change'.tr,
+                            style: robotoRegular.copyWith(
+                              fontSize: Dimensions.fontSizeExtraSmall,
+                              color: Theme.of(context).primaryColor,
+                            ),
+                          ),
+                        ],
+                      )
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.cloud_upload_outlined,
+                            color: Theme.of(context).primaryColor,
+                            size: 28,
+                          ),
+                          const SizedBox(
+                            height: Dimensions.paddingSizeExtraSmall,
+                          ),
+                          Text(
+                            'click_to_add'.tr,
+                            style: robotoRegular.copyWith(
+                              color: Theme.of(context).primaryColor,
+                              fontSize: Dimensions.fontSizeSmall,
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildCallToActionSection() {
     bool isRental = Get.find<AuthController>().getModuleType() == 'rental';
     return _sectionCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('call_to_action'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-        Text(
-          'call_to_action_desc'.tr,
-          style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
-
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'call_to_action'.tr,
+            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
           ),
-          padding: const EdgeInsets.symmetric(
-            horizontal: Dimensions.paddingSizeDefault,
-            vertical: Dimensions.paddingSizeSmall,
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+          Text(
+            'call_to_action_desc'.tr,
+            style: robotoRegular.copyWith(
+              color: Theme.of(context).hintColor,
+              fontSize: Dimensions.fontSizeSmall,
+            ),
           ),
-          child: Row(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(isRental? 'book_now_button'.tr : 'order_now_button'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                const SizedBox(height: 2),
-                Text(
-                  isRental? 'show_book_now_button_on_reel'.tr : 'show_order_now_button_on_reel'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                ),
-              ]),
-            ),
-            CustomToggleButtonWidget(
-              isActive: _orderNowButton,
-              onTap: () {
-                setState(() {
-                  _orderNowButton = !_orderNowButton;
-                });
-              },
-            ),
-          ]),
-        ),
-
-        if (_orderNowButton) ...[
           const SizedBox(height: Dimensions.paddingSizeDefault),
-        ],
-        GetBuilder<ReelsController>(builder: (reelsController) {
-          final bool isRental = Get.find<AuthController>().getModuleType() == 'rental';
-          final List<Item> itemsToDisplay = _convertVehiclesToItems(
-            isRental ? reelsController.reelVehicleList : reelsController.reelItemList,
-            isRental: isRental,
-          );
 
-          return _orderNowButton
-              ? ReelItemSelectorWidget(
-                  items: itemsToDisplay,
-                  selectedItemId: _selectedProductId,
-                  isLoading: reelsController.isReelItemLoading,
-                  onSelected: (value) => setState(() => _selectedProductId = value),
-                )
-              : const SizedBox.shrink();
-        }),
-      ]),
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: Dimensions.paddingSizeDefault,
+              vertical: Dimensions.paddingSizeSmall,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isRental ? 'book_now_button'.tr : 'order_now_button'.tr,
+                        style: robotoBold.copyWith(
+                          fontSize: Dimensions.fontSizeDefault,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        isRental
+                            ? 'show_book_now_button_on_reel'.tr
+                            : 'show_order_now_button_on_reel'.tr,
+                        style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeExtraSmall,
+                          color: Theme.of(context).hintColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                CustomToggleButtonWidget(
+                  isActive: _orderNowButton,
+                  onTap: () {
+                    setState(() {
+                      _orderNowButton = !_orderNowButton;
+                    });
+                  },
+                ),
+              ],
+            ),
+          ),
+
+          if (_orderNowButton) ...[
+            const SizedBox(height: Dimensions.paddingSizeDefault),
+          ],
+          GetBuilder<ReelsController>(
+            builder: (reelsController) {
+              final bool isRental =
+                  Get.find<AuthController>().getModuleType() == 'rental';
+              final List<Item> itemsToDisplay = _convertVehiclesToItems(
+                isRental
+                    ? reelsController.reelVehicleList
+                    : reelsController.reelItemList,
+                isRental: isRental,
+              );
+
+              return _orderNowButton
+                  ? ReelItemSelectorWidget(
+                      items: itemsToDisplay,
+                      selectedItemId: _selectedProductId,
+                      isLoading: reelsController.isReelItemLoading,
+                      onSelected: (value) =>
+                          setState(() => _selectedProductId = value),
+                    )
+                  : const SizedBox.shrink();
+            },
+          ),
+        ],
+      ),
     );
   }
-
 
   Widget _buildBottomButtons() {
     return Container(
@@ -661,26 +906,34 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-          child: Row(children: [
-            Expanded(
-              child: CustomButtonWidget(
-                buttonText: 'reset'.tr,
-                color: Theme.of(context).disabledColor.withValues(alpha: 0.15),
-                textColor: Theme.of(context).textTheme.bodyLarge!.color,
-                onPressed: _resetForm,
+          child: Row(
+            children: [
+              Expanded(
+                child: CustomButtonWidget(
+                  buttonText: 'reset'.tr,
+                  color: Theme.of(
+                    context,
+                  ).disabledColor.withValues(alpha: 0.15),
+                  textColor: Theme.of(context).textTheme.bodyLarge!.color,
+                  onPressed: _resetForm,
+                ),
               ),
-            ),
-            const SizedBox(width: Dimensions.paddingSizeDefault),
-            Expanded(
-              child: GetBuilder<ReelsController>(builder: (reelsController) {
-                return CustomButtonWidget(
-                  isLoading: reelsController.isSubmitting,
-                  buttonText: _isUpdate ? 'update'.tr : 'save'.tr,
-                  onPressed: reelsController.isSubmitting ? null : _submitForm,
-                );
-              }),
-            ),
-          ]),
+              const SizedBox(width: Dimensions.paddingSizeDefault),
+              Expanded(
+                child: GetBuilder<ReelsController>(
+                  builder: (reelsController) {
+                    return CustomButtonWidget(
+                      isLoading: reelsController.isSubmitting,
+                      buttonText: _isUpdate ? 'update'.tr : 'save'.tr,
+                      onPressed: reelsController.isSubmitting
+                          ? null
+                          : _submitForm,
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -688,11 +941,15 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
 
   Future<void> _pickThumbnailImage() async {
     final ImagePicker picker = ImagePicker();
-    XFile? image = await picker.pickImage(source: ImageSource.gallery, imageQuality: 80);
+    XFile? image = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
     if (image != null) {
       final double imageSize = await ImageSize.getImageSizeFromXFile(image);
       final SplashController splashController = Get.find<SplashController>();
-      if (imageSize > splashController.configModel!.validationConfig!.maxFileSize) {
+      if (imageSize >
+          splashController.configModel!.validationConfig!.maxFileSize) {
         showCustomSnackBar(_imageSizeErrorText);
         return;
       }
@@ -731,7 +988,9 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
         thumbnailImage: _thumbnailImage,
         mediaFile: _isVideoFile ? _mediaFile : null,
         isVideoFile: _isVideoFile && _mediaFile != null,
-        networkThumbnailUrl: _thumbnailImage == null ? _networkThumbnailUrl : null,
+        networkThumbnailUrl: _thumbnailImage == null
+            ? _networkThumbnailUrl
+            : null,
         networkVideoUrl: _mediaFile == null ? _networkVideoUrl : null,
         orderNowButton: _orderNowButton,
       ),
@@ -784,9 +1043,15 @@ class _AddReelScreenState extends State<AddReelScreen> with TickerProviderStateM
       print('Selected Product ID: $_selectedProductId');
       print('Is Always Visible: ${_scheduleType == 0}');
       print('Schedule Type: $_scheduleType');
-      print('Date Range: ${_selectedDateRange != null ? "${_selectedDateRange!.start} to ${_selectedDateRange!.end}" : "null"}');
-      print('Thumbnail: ${_thumbnailImage != null ? "yes (${_thumbnailImage!.name})" : "no"}');
-      print('Video: ${_mediaFile != null ? "yes (${_mediaFile!.name})" : "no"}');
+      print(
+        'Date Range: ${_selectedDateRange != null ? "${_selectedDateRange!.start} to ${_selectedDateRange!.end}" : "null"}',
+      );
+      print(
+        'Thumbnail: ${_thumbnailImage != null ? "yes (${_thumbnailImage!.name})" : "no"}',
+      );
+      print(
+        'Video: ${_mediaFile != null ? "yes (${_mediaFile!.name})" : "no"}',
+      );
       print('===================================');
 
       Get.find<ReelsController>().submitReel(
@@ -808,21 +1073,28 @@ class CustomToggleButtonWidget extends StatelessWidget {
   final bool isActive;
   final VoidCallback? onTap;
 
-  const CustomToggleButtonWidget({super.key, required this.isActive, this.onTap});
+  const CustomToggleButtonWidget({
+    super.key,
+    required this.isActive,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final Widget toggle = Container(
       width: 40,
       decoration: BoxDecoration(
-        color: isActive ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
+        color: isActive
+            ? Theme.of(context).primaryColor
+            : Theme.of(context).hintColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
       ),
       padding: const EdgeInsets.all(1),
       child: Align(
         alignment: isActive ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
-          height: 20, width: 20,
+          height: 20,
+          width: 20,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Theme.of(context).cardColor,

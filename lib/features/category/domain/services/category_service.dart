@@ -1,27 +1,47 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_store/features/category/domain/models/assignable_food_model.dart';
-import 'package:sixam_mart_store/features/category/domain/models/category_model.dart';
-import 'package:sixam_mart_store/features/category/domain/repositories/category_repository_interface.dart';
-import 'package:sixam_mart_store/features/category/domain/services/category_service_interface.dart';
-import 'package:sixam_mart_store/features/store/domain/models/item_model.dart';
+import 'package:wekala_vendor/features/category/domain/models/assignable_food_model.dart';
+import 'package:wekala_vendor/features/category/domain/models/category_model.dart';
+import 'package:wekala_vendor/features/category/domain/repositories/category_repository_interface.dart';
+import 'package:wekala_vendor/features/category/domain/services/category_service_interface.dart';
+import 'package:wekala_vendor/features/store/domain/models/item_model.dart';
 
 class CategoryService implements CategoryServiceInterface {
   final CategoryRepositoryInterface categoryRepositoryInterface;
   CategoryService({required this.categoryRepositoryInterface});
 
   @override
-  Future<List<CategoryModel>?> getCategoryList({bool isRestaurantWise = false, String? search}) async {
-    return await categoryRepositoryInterface.getCategoryList(isRestaurantWise: isRestaurantWise, search: search);
+  Future<List<CategoryModel>?> getCategoryList({
+    bool isRestaurantWise = false,
+    String? search,
+  }) async {
+    return await categoryRepositoryInterface.getCategoryList(
+      isRestaurantWise: isRestaurantWise,
+      search: search,
+    );
   }
 
   @override
-  Future<List<CategoryModel>?> getSubCategoryList(int? parentID, {bool isRestaurantWise = false}) async {
-    return await categoryRepositoryInterface.getSubCategoryList(parentID, isRestaurantWise: isRestaurantWise);
+  Future<List<CategoryModel>?> getSubCategoryList(
+    int? parentID, {
+    bool isRestaurantWise = false,
+  }) async {
+    return await categoryRepositoryInterface.getSubCategoryList(
+      parentID,
+      isRestaurantWise: isRestaurantWise,
+    );
   }
 
   @override
-  Future<ItemModel?> getCategoryItemList({required String offset, required int id, required int isSubCategory}) async {
-    return await categoryRepositoryInterface.getCategoryItemList(offset: offset, id: id, isSubCategory: isSubCategory);
+  Future<ItemModel?> getCategoryItemList({
+    required String offset,
+    required int id,
+    required int isSubCategory,
+  }) async {
+    return await categoryRepositoryInterface.getCategoryItemList(
+      offset: offset,
+      id: id,
+      isSubCategory: isSubCategory,
+    );
   }
 
   @override
@@ -35,13 +55,31 @@ class CategoryService implements CategoryServiceInterface {
   }
 
   @override
-  Future<CategoryModel?> addStoreCategory(List<Translation> translations, String priority, XFile? image) async {
-    return await categoryRepositoryInterface.addStoreCategory(translations, priority, image);
+  Future<CategoryModel?> addStoreCategory(
+    List<Translation> translations,
+    String priority,
+    XFile? image,
+  ) async {
+    return await categoryRepositoryInterface.addStoreCategory(
+      translations,
+      priority,
+      image,
+    );
   }
 
   @override
-  Future<bool> updateStoreCategory(int id, List<Translation> translations, String priority, XFile? image) async {
-    return await categoryRepositoryInterface.updateStoreCategory(id, translations, priority, image);
+  Future<bool> updateStoreCategory(
+    int id,
+    List<Translation> translations,
+    String priority,
+    XFile? image,
+  ) async {
+    return await categoryRepositoryInterface.updateStoreCategory(
+      id,
+      translations,
+      priority,
+      image,
+    );
   }
 
   @override
@@ -55,17 +93,34 @@ class CategoryService implements CategoryServiceInterface {
   }
 
   @override
-  Future<ItemModel?> getStoreCategoryItems(int id, {required String offset}) async {
-    return await categoryRepositoryInterface.getStoreCategoryItems(id, offset: offset);
+  Future<ItemModel?> getStoreCategoryItems(
+    int id, {
+    required String offset,
+  }) async {
+    return await categoryRepositoryInterface.getStoreCategoryItems(
+      id,
+      offset: offset,
+    );
   }
 
   @override
-  Future<AssignableFoodModel?> getAssignableFoods(int categoryId, {required String offset, String search = ''}) async {
-    return await categoryRepositoryInterface.getAssignableFoods(categoryId, offset: offset, search: search);
+  Future<AssignableFoodModel?> getAssignableFoods(
+    int categoryId, {
+    required String offset,
+    String search = '',
+  }) async {
+    return await categoryRepositoryInterface.getAssignableFoods(
+      categoryId,
+      offset: offset,
+      search: search,
+    );
   }
 
   @override
   Future<bool> assignFoodsToCategory(int categoryId, List<int> foodIds) async {
-    return await categoryRepositoryInterface.assignFoodsToCategory(categoryId, foodIds);
+    return await categoryRepositoryInterface.assignFoodsToCategory(
+      categoryId,
+      foodIds,
+    );
   }
 }
