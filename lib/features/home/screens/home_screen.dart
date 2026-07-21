@@ -80,7 +80,11 @@ class _HomeScreenState extends State<HomeScreen> {
     var notificationStatus = await Permission.notification.status;
     var batteryStatus = await Permission.ignoreBatteryOptimizations.status;
 
+    if (!mounted) return;
+
     if (notificationStatus.isDenied || notificationStatus.isPermanentlyDenied) {
+      if (!mounted) return;
+
       setState(() {
         _isNotificationPermissionGranted = false;
         _isBatteryOptimizationGranted = true;
@@ -90,15 +94,20 @@ class _HomeScreenState extends State<HomeScreen> {
         !notificationStatus.isDenied,
       );
     } else if (batteryStatus.isDenied) {
+      if (!mounted) return;
+
       setState(() {
         _isBatteryOptimizationGranted = false;
         _isNotificationPermissionGranted = true;
       });
     } else {
+      if (!mounted) return;
+
       setState(() {
         _isNotificationPermissionGranted = true;
         _isBatteryOptimizationGranted = true;
       });
+
       Get.find<ProfileController>().setBackgroundNotificationActive(true);
     }
 
