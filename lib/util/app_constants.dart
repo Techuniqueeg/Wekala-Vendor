@@ -2,7 +2,7 @@ import 'package:wekala_vendor/features/language/domain/models/language_model.dar
 import 'package:wekala_vendor/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'Wekala Restaurant App';
+  static const String appName = 'Wekala Vendor';
   static const double appVersion = 4.0;
 
   ///Flutter SDK: 3.44.2
